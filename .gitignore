@@ -1,0 +1,10 @@
+.venv/
+.local/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.pem
+*.code-workspace
+.DS_Store
+

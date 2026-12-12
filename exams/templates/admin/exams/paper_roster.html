@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> › <a href="{% url 'admin:exams_publishedpaper_changelist' %}">Published papers</a> › Student roster</div>{% endblock %}
+{% block content %}
+<p>{% if paper.semester %}Semester {{ paper.semester }} · {% endif %}{% if paper.paper_code %}{{ paper.paper_code }} · {% endif %}{{ total }} assigned</p>
+<form method="get">
+<label>Student <input type="search" name="q" value="{{ query }}" placeholder="Username or name"></label>
+<label>Status <select name="status"><option value="">All ({{ total }})</option>
+{% for value,label,count in statuses %}<option value="{{ value }}"{% if selected == value %} selected{% endif %}>{{ label }} ({{ count }})</option>{% endfor %}</select></label>
+<button type="submit">Filter roster</button></form>
+<table><caption>{{ page.paginator.count }} matching student{{ page.paginator.count|pluralize }}</caption>
+<thead><tr><th>Username</th><th>Name</th><th>Status</th><th>Started</th><th>Submitted</th><th>Attempt</th></tr></thead>
+<tbody>{% for row in page %}<tr><th>{{ row.username }}</th><td>{{ row.first_name }} {{ row.last_name }}</td>
+<td>{% if not row.sitting__id %}Not started{% elif row.sitting__submitted_at %}Submitted{% elif row.sitting__deadline <= now %}Time ended{% else %}In progress{% endif %}</td>
+<td>{{ row.sitting__started_at|default:"—" }}</td><td>{{ row.sitting__submitted_at|default:"—" }}</td>
+<td>{% if row.sitting__id %}<a href="{% url 'admin:exams_attempt_change' row.sitting__id %}">View attempt</a>{% else %}—{% endif %}</td></tr>
+{% empty %}<tr><td colspan="6">No matching students.</td></tr>{% endfor %}</tbody></table>
+<nav aria-label="Roster pages"><p>{% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">Previous</a> · {% endif %}Page {{ page.number }} of {{ page.paginator.num_pages }}{% if page.has_next %} · <a href="{% querystring page=page.next_page_number %}">Next</a>{% endif %}</p></nav>
+{% endblock %}

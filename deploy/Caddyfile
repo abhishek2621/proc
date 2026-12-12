@@ -1,0 +1,16 @@
+{$EXAM_DOMAIN} {
+    request_body {
+        max_size 2MB
+    }
+    @reviewer path_regexp reviewer ^/monitor/[0-9]+/$
+    @other not path_regexp other ^/monitor/[0-9]+/$
+    header @reviewer Permissions-Policy "camera=(self), microphone=(self), geolocation=()"
+    header @other Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+    header {
+        Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+        -Server
+    }
+    reverse_proxy 127.0.0.1:8100 {
+        header_up X-Forwarded-Proto https
+    }
+}

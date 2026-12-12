@@ -1,0 +1,24 @@
+{% extends "exams/base.html" %}
+{% load static %}
+{% block title %}Marksheet · {{ paper.title }}{% endblock %}
+{% block extra_head %}
+<style>
+.mark-sheet { margin:2rem 0; padding:clamp(1rem,4vw,2.5rem); background:white; border:1px solid #bccbc5; }
+.mark-sheet h1 { margin:0; font-size:1.15rem; color:#145c53; }
+.mark-sheet h2 { margin:.35rem 0; line-height:1.2; }
+.mark-sheet dl { display:grid; grid-template-columns:auto 1fr; gap:.35rem 1.25rem; }
+.mark-sheet dd { margin:0; }
+.mark-sheet table { width:100%; border-collapse:collapse; }
+.mark-sheet th,.mark-sheet td { border-bottom:1px solid #ccd7d2; }
+.sheet-actions { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; }
+@media print { body { margin:0; background:white; } body > header,.sheet-actions { display:none; } .mark-sheet { border:0; } }
+</style>{% endblock %}
+{% block content %}<article class="mark-sheet"><h1>Student marksheet</h1><h2>{{ paper.title }}</h2>
+<dl><dt>Student</dt><dd>{{ user.get_full_name }} ({{ user.username }})</dd>
+{% if paper.paper_code %}<dt>Paper code</dt><dd>{{ paper.paper_code }}</dd>{% endif %}
+{% if paper.semester %}<dt>Semester</dt><dd>{{ paper.semester }}</dd>{% endif %}
+<dt>Attempt</dt><dd>#{{ attempt.pk }}</dd><dt>Released</dt><dd>{{ paper.released_at }}</dd></dl>
+<table><tr><th scope="row">Correct</th><td>{{ marks.score }}</td></tr><tr><th scope="row">Incorrect</th><td>{{ marks.wrong }}</td></tr>
+<tr><th scope="row">Unanswered</th><td>{{ marks.blank }}</td></tr><tr><th scope="row">Score</th><td><strong>{{ marks.score }} / {{ marks.total }}</strong></td></tr></table></article>
+<div class="sheet-actions"><button type="button" id="print-sheet">Print / save PDF</button><a href="?export=csv">Download marksheet (CSV)</a><a href="{% url 'dashboard' %}">My papers</a></div>
+<script defer src="{% static 'exams/marksheet.js' %}"></script>{% endblock %}

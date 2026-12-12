@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Form could not be verified</title>
+<main><h1>Your form could not be verified</h1><p>This action was not saved. A new login in another tab can make an open form expire.</p>
+{% if request.resolver_match.url_name == 'exams_exam_change' %}
+<p><a href="{% url 'admin:exams_exam_change' request.resolver_match.kwargs.object_id %}">Reopen this exam</a>, check your changes, then save again.</p>
+{% else %}<p>Open the original page again, check your account, and retry.</p>{% endif %}
+</main></html>

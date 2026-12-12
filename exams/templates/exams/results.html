@@ -1,0 +1,8 @@
+{% extends "exams/base.html" %}
+{% block content %}<h1>Results dashboard</h1>
+{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+{% if sessions %}<h2>Semester examinations</h2><ul>{% for session in sessions %}<li><a href="{% url 'timetable' session.pk %}">{{ session }}</a></li>{% endfor %}</ul><h2>Standalone paper results</h2>{% endif %}<form><label>Semester <input name="semester" type="number" min="1" value="{{ semester }}"></label> <button>Filter papers</button></form>
+{% if semester %}<form method="post" action="{% url 'release-semester' %}">{% csrf_token %}<input type="hidden" name="semester" value="{{ semester }}"><p>Release all your completed papers for this semester and close them to new attempts.</p><button>Release semester {{ semester }} results</button></form>{% endif %}
+{% if user.is_superuser %}<p><a href="{% url 'export-results' %}?semester={{ semester|urlencode }}">Download consolidated released marks (CSV)</a></p>{% endif %}
+<table><tr><th>Paper</th><th>Semester</th><th>Results</th></tr>{% for paper in page %}<tr><td><a href="{% url 'paper-results' paper.pk %}">{{ paper.title }}</a> {{ paper.paper_code }}</td><td>{{ paper.semester|default:"—" }}</td><td>{{ paper.released_at|default:"Unreleased" }}</td></tr>{% empty %}<tr><td colspan="3">No papers found.</td></tr>{% endfor %}</table>
+{% include "exams/page_links.html" %}{% endblock %}

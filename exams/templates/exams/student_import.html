@@ -1,0 +1,7 @@
+{% extends "exams/base.html" %}{% block content %}<h1>Import students</h1>
+{% for m in messages %}<p role="status">{{ m }}</p>{% endfor %}{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<p>UTF-8 CSV header: <code>{{ columns }}</code></p><p>The roll number becomes the login username. Confirmation downloads a private activation-link CSV. Share each student's own link individually to set their initial password.</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}<label>Student CSV <input type="file" name="file" accept=".csv" required></label><button>Preview import</button></form>
+{% if preview %}<h2>Preview</h2><p>{{ valid }} valid · {{ errors|length }} invalid</p>
+<table><tr><th>Roll</th><th>Name</th><th>Department</th><th>Semester</th></tr>{% for s in sample %}<tr><td>{{ s.roll_number }}</td><td>{{ s.first_name }} {{ s.last_name }}</td><td>{{ s.department }}</td><td>{{ s.semester }}</td></tr>{% endfor %}</table><p>Showing up to 20 valid rows.</p>
+{% if errors %}<ul>{% for line,roll,msg in errors %}<li>Row {{ line }} · {{ roll }} · {{ msg }}</li>{% endfor %}</ul>{% else %}<form method="post">{% csrf_token %}<input type="hidden" name="token" value="{{ token }}"><button name="action" value="confirm">Import {{ valid }} students</button></form>{% endif %}{% endif %}{% endblock %}

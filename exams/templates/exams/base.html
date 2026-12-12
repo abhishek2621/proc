@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Student dashboard{% endblock %} | Online Examination System</title>
+<style>
+body{margin:2rem auto;padding:0 1rem;max-width:48rem;font:1.05rem/1.55 system-ui;color:#182d39;background:#fafbf9}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bdc9c4;padding-bottom:1rem}
+a{color:#145c53} button{padding:.45rem .85rem;cursor:pointer} li{margin:.4rem 0} article{border-top:1px solid #bdc9c4}
+.answer-options{list-style:none;padding-left:0}
+#live-video{width:min(100%,32rem);aspect-ratio:4/3;background:#152523;object-fit:contain}
+#live textarea{display:block;width:min(95%,32rem);min-height:4em;margin:.5rem 0}
+th,td{text-align:left;padding:.45rem} #warnings button{margin-left:.5rem}
+</style>{% block extra_head %}{% endblock %}</head><body><header><strong>Online Examination System</strong>
+{% if user.is_staff and perms.exams.change_exam %}<a href="{% url 'results' %}">Results dashboard</a>{% endif %}
+{% if user.is_staff and perms.exams.change_exam %}<a href="{% url 'admin:exams_exam_changelist' %}">Exam control</a>{% endif %}
+{% if user.is_staff %}<a href="{% url 'monitor' %}">Live monitoring</a>{% endif %}
+{% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}{{ user.username }} <button>Log out</button></form>{% endif %}
+</header><main>{% block content %}{% endblock %}</main></body></html>

@@ -1,0 +1,11 @@
+{% extends "admin/index.html" %}
+{% block content %}<p>{% if user.is_staff and perms.exams.change_exam %}<a href="{% url 'results' %}">Results dashboard</a>{% endif %}</p>
+{% if user.is_superuser %}
+<div class="module"><h2>Account directories</h2><p>
+<a href="{% url 'admin:auth_user_changelist' %}?role=student">Students</a> · <a href="{% url 'student-import' %}">Import student CSV</a> &nbsp;·&nbsp;
+<a href="{% url 'admin:auth_user_changelist' %}?role=faculty">Faculty</a> &nbsp;·&nbsp;
+<a href="{% url 'admin:auth_user_changelist' %}?role=admin">Administrators</a>
+</p></div>
+{% endif %}
+{{ block.super }}
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "exams/base.html" %}
+{% load static %}
+{% block title %}{{ paper.title }}{% endblock %}
+{% block extra_head %}{% if gaze_enabled %}<link rel="stylesheet" href="{% static 'exams/gaze/calibration.css' %}?v=gaze-5">{% endif %}<link rel="stylesheet" href="{% static 'exams/attempt.css' %}?v=paper-2">{% endblock %}
+{% block content %}
+<a class="skip-questions" href="#question-1">Skip to first question</a>
+<section class="paper-heading" aria-labelledby="paper-title">
+  <div class="paper-identity">
+    <p class="term">{% if paper.subject_id %}{{ paper.subject.session.course }} · {{ paper.subject.session.admission_batch }} · {% endif %}{% firstof paper.semester paper.exam.semester as term %}{% if term %}Semester {{ term }}{% else %}Examination{% endif %}</p>
+    <h1 id="paper-title">{{ paper.title }}</h1>
+  </div>
+  <dl class="paper-meta">
+    {% firstof paper.paper_code paper.exam.paper_code as code %}{% if code %}<div><dt>Paper code</dt><dd>{{ code }}</dd></div>{% endif %}
+    <div><dt>Duration</dt><dd>{{ paper.duration_minutes }} min</dd></div>
+    <div><dt>Questions</dt><dd>{{ rows|length }}</dd></div>
+    <div><dt>Format</dt><dd>MCQ</dd></div>
+  </dl>
+</section>
+<div class="exam-layout">
+<aside class="exam-rail" aria-label="Attempt overview">
+  <div class="rail-head">
+    <div class="clock">Time remaining <strong role="timer" aria-label="Time remaining" id="timer" data-ms="{{ remaining_ms }}" data-deadline="{{ deadline_ms }}">…</strong></div>
+    <video id="live-video" aria-label="Your webcam preview" autoplay muted playsinline></video>
+  </div>
+  <p id="extension-status" role="status"></p>
+  <div class="rail-scroll">
+    <div class="counts" role="status">
+      <span><b id="answered-count">{{ answered_count }}</b> Answered</span>
+      <span><b id="unanswered-count">{{ unanswered_count }}</b> Unanswered</span>
+    </div>
+    <details class="palette" open><summary>Question palette</summary>
+      <nav aria-label="Jump to question">{% for row in rows %}
+        <a href="#question-{{ forloop.counter }}" data-flagged="{{ row.flagged|yesno:'true,false' }}" data-answered="{{ row.selected|yesno:'true,false,false' }}" aria-label="Question {{ forloop.counter }}, {% if row.selected %}answered{% else %}unanswered{% endif %}">{{ forloop.counter }}</a>
+      {% endfor %}</nav>
+    </details>
+    <section id="live" data-endpoint="{% url 'student-signal' attempt_id %}">
+      <p id="camera-status" role="status">Connecting your camera…</p>
+      <button id="retry" type="button" hidden>Reconnect camera</button>
+      <p id="video-status">Checking monitoring connection…</p>
+      <audio id="faculty-audio" autoplay></audio>
+      <button id="enable-sound" type="button" hidden>Enable live warning sound</button>
+      {% if gaze_enabled %}<p id="gaze-state" data-key="gaze-v1-{{ request.user.pk }}-{{ paper.pk }}" data-threshold="{{ gaze_threshold }}"
+         data-events="{% url 'attempt-events' attempt_id %}">Gaze tracking unavailable</p>
+      <button id="restart-tracker" type="button" hidden>Restart gaze tracking</button>
+      {% include "exams/gaze_calibration.html" %}{% endif %}
+      <h3>Invigilator warnings</h3><div id="warnings" aria-live="polite"></div>
+    </section>
+  </div>
+</aside>
+<section class="paper">
+<div class="paper-toolbar"><h2>Question paper</h2><span id="save-status" role="status">Autosave enabled</span></div>
+{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+
+<form id="answers" method="post"><input type="hidden" name="revision" value="{{ revision }}">{% csrf_token %}
+<input type="hidden" name="review_controls" value="1">
+{% include "exams/questions.html" %}
+<div class="exam-actions"><button>Save answers</button>
+<button name="action" value="submit">Submit final answers</button></div></form>
+</section>
+</div>
+{{ ice|json_script:"ice" }}
+{% if gaze_enabled %}<script type="module" src="{% static 'exams/gaze/calibration.js' %}?v=gaze-5"></script>
+<script type="module" src="{% static 'exams/gaze/attempt.js' %}?v=gaze-5"></script>{% endif %}
+<script type="module" src="{% static 'exams/student-live.js' %}?v=time-3"></script>
+<script defer src="{% static 'exams/palette.js' %}"></script>
+<script defer src="{% static 'exams/answers.js' %}"></script>
+<script defer src="{% static 'exams/timer.js' %}?v=time-3"></script>
+{% endblock %}

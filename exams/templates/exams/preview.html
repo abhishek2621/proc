@@ -1,0 +1,13 @@
+{% extends "exams/base.html" %}
+{% block title %}{{ paper.title }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'dashboard' %}">My papers</a></p>
+{% if paper.subject__session_id %}<p><a href="{% url 'timetable' paper.subject__session_id %}">{{ paper.subject__session__course }} · {{ paper.subject__session__admission_batch }} · Semester {{ paper.semester }}</a></p>{% endif %}<h1>{{ paper.title }}</h1>
+<p>Time allowed: {{ paper.duration_minutes }} minutes</p>
+{% if paper.opens_at %}<p>Opens {{ paper.opens_at }} IST</p>{% endif %}
+{% if paper.closes_at %}<p>Closes {{ paper.closes_at }} IST</p>{% endif %}
+{% if paper.subject__session_id and paper.released_at %}<p>Subject completed. See the semester timetable for your final result.</p>{% elif paper.released_at %}<p>Results released. <a href="{% url 'dashboard' %}">View my papers</a></p>{% elif upcoming %}<p>The exam has not opened yet.</p>{% else %}
+<p>Have your webcam ready. Questions open after the server accepts your first photo.</p>
+<p><a href="{% url 'camera' paper_id %}">Start / resume timed attempt</a></p>
+{% endif %}
+{% endblock %}

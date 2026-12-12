@@ -1,0 +1,29 @@
+{% extends "exams/base.html" %}
+{% load static %}
+{% block title %}Monitor {{ attempt.student.username }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'monitor' %}">All attempts</a></p>
+<h1>{{ attempt.student.username }} · {{ attempt.paper.title }}</h1>
+{% if open %}
+<section id="live" data-endpoint="{% url 'reviewer-signal' attempt.pk %}">
+<video id="live-video" autoplay muted playsinline></video>
+<p id="camera-status" role="status">Checking student connection…</p>
+<p id="video-status" role="status">Video is off.</p>
+<button id="watch">Watch live video</button> <button id="stop" disabled>Stop watching</button>
+<h2>Live voice warning</h2>
+<button id="speak" type="button" disabled>Start voice warning</button>
+<button id="silence" type="button" disabled>Stop speaking</button>
+<p id="voice-status" role="status">Connect live video to speak to this student.</p>
+<h2>Send a warning</h2>
+<form id="warn">{% csrf_token %}<label for="warning-text">Message to student</label>
+<textarea id="warning-text" maxlength="400" required placeholder="Please keep your face in the camera frame."></textarea>
+<button>Send warning</button></form><p id="delivery" role="status"></p></section>
+{{ ice|json_script:"ice" }}
+<script type="module" src="{% static 'exams/watch.js' %}?v=voice-2"></script>
+{% else %}<p>Attempt closed. Live monitoring has ended.</p>{% endif %}
+<h2>Attempt timeline · review alerts</h2>
+<p>Browser estimates for invigilator review.</p>
+<ul id="review-events">{% for event in events %}<li>{{ event.recorded_at }} · Possible look-away · {{ event.seconds }} sec</li>{% empty %}<li>No review alerts.</li>{% endfor %}</ul>
+<h2>Warning history</h2>
+<ul id="warnings">{% for w in history %}<li>{{ w.sent_at }} · {{ w.reviewer__username }} · {{ w.message }} · {% if w.acknowledged_at %}Acknowledged{% else %}Awaiting acknowledgement{% endif %}</li>{% empty %}<li>No warnings.</li>{% endfor %}</ul>
+{% endblock %}

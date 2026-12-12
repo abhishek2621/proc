@@ -1,0 +1,14 @@
+{% extends "exams/base.html" %}
+{% block title %}Live monitoring{% endblock %}
+{% block content %}
+<h1>Live monitoring</h1>
+<p>Choose a student to view their webcam and send a warning. <a href="">Refresh list</a></p>
+<form method="get"><label>Search student or paper <input name="q" value="{{ query }}"></label> <button>Search</button></form>
+<table><thead><tr><th>Student</th><th>Paper</th><th>Status</th><th>Review alerts</th><th></th></tr></thead>
+<tbody>{% for row in page %}<tr><td>{{ row.student.username }}</td><td>{{ row.paper.title }}</td>
+<td>{{ row.status }}</td><td>{{ row.review_count }}</td>
+<td><a href="{% url 'watch' row.pk %}">Open monitoring</a></td></tr>
+{% empty %}<tr><td colspan="5">No student has started an exam assigned to you yet.</td></tr>{% endfor %}</tbody></table>
+{% if page.has_previous %}<a href="?q={{ query|urlencode }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}
+{% if page.has_next %}<a href="?q={{ query|urlencode }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}
+{% endblock %}

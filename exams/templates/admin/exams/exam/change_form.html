@@ -1,0 +1,10 @@
+{% extends "admin/change_form.html" %}
+{% load static %}
+{% block extrahead %}{{ block.super }}
+<script defer src="{% static 'exams/exam-form.js' %}"></script>
+{% endblock %}
+{% block form_top %}
+<p id="exam-session" role="alert" tabindex="-1" hidden
+   data-user="{{ request.user.pk }}" data-name="{{ request.user.username }}"
+   data-url="{% url 'admin:exams_exam_form_session' %}"></p>
+{% endblock %}

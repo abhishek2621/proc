@@ -1,0 +1,8 @@
+{% extends "exams/base.html" %}{% block title %}{{ term }}{% endblock %}
+{% block content %}<p><a href="{% if student_view %}{% url 'dashboard' %}{% else %}{% url 'results' %}{% endif %}">All examinations</a></p>
+<h1>{{ term.course }} · Semester {{ term.semester }}</h1><p>Admission batch {{ term.admission_batch }}</p>
+<h2>Exam timetable</h2><table><thead><tr><th>Subject</th><th>Exam window (IST)</th><th>Status</th><th>Action</th></tr></thead>
+<tbody>{% for s,p,status in rows %}<tr><td><b>{{ s.title }}</b><br>{{ s.code }} · {{ s.credits }} credits</td><td>{{ s.opens_at|date:"d M Y, H:i" }} – {{ s.closes_at|date:"d M Y, H:i" }}</td><td>{{ status }}{% if not student_view %}<br>{% if p.released_at %}Marks finalized{% elif p %}Finalization pending{% else %}Paper unpublished{% endif %}{% endif %}</td><td>{% if p and student_view %}{% if status == "Available" or status == "In progress" %}<a href="{% url 'camera' p.pk %}">Start / resume</a>{% elif status == "Submitted" or status == "Time ended" %}<a href="{% url 'attempt' p.pk %}">Receipt</a>{% endif %}{% elif p and user.is_superuser or p and s.faculty_id == user.pk %}<a href="{% url 'paper-results' p.pk %}">Review marks</a>{% endif %}</td></tr>{% empty %}<tr><td colspan="4">Timetable awaiting subjects.</td></tr>{% endfor %}</tbody></table>
+<h2>Final semester result</h2><p><strong>{{ label }}</strong>{% if term.result_at %} · Scheduled {{ term.result_at }} IST{% endif %}</p>
+{% if ready and student_view %}<a href="{% url 'final-sheet' term.pk %}">View final marksheet</a>{% endif %}
+{% if not student_view and pending %}<p>Subjects pending finalization: {% for s in pending %}{{ s.code }} — {{ s.title }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}{% endblock %}

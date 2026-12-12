@@ -1,0 +1,15 @@
+{% for question in rows %}
+  <fieldset id="question-{{ forloop.counter }}" tabindex="-1">
+    <legend><span class="question-index">Question {{ forloop.counter|stringformat:"02d" }}</span>{{ question.prompt }}</legend>
+    <ol class="answer-options">
+      {% for value,option in question.options %}
+        <li><label><input type="radio" name="question-{{ question.number }}" value="{{ value }}"{% if question.selected == value %} checked{% endif %}> <span class="option-letter">{% cycle "A" "B" "C" "D" %}</span> <span>{{ option }}</span></label></li>
+      {% endfor %}
+    </ol>
+    <div class="question-actions">
+      <label class="review-toggle"><input type="checkbox" aria-label="Flag question {{ forloop.counter }} for review" name="flagged" value="{{ question.number }}"{% if question.flagged %} checked{% endif %}> Flag for review</label>
+      {% if not forloop.first %}<a href="#question-{{ forloop.counter|add:'-1' }}">Previous question</a>{% endif %}
+      {% if not forloop.last %}<a href="#question-{{ forloop.counter|add:'1' }}">Next question →</a>{% endif %}
+    </div>
+  </fieldset>
+{% endfor %}

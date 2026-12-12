@@ -1,0 +1,11 @@
+{% extends "exams/base.html" %}
+{% load static %}
+{% block content %}
+<span hidden id="gaze-cleanup" data-key="gaze-v1-{{ request.user.pk }}-{{ paper.pk }}" data-attempt="{{ attempt.pk }}"></span>
+<script type="module" src="{% static 'exams/gaze/cleanup.js' %}"></script>
+<h1>{{ paper.title }}</h1>
+{% if attempt.submitted_at %}<p>Submitted {{ attempt.submitted_at }} IST</p>
+{% else %}<p>Time is up. Your saved answers closed at {{ attempt.deadline }} IST.</p>{% endif %}
+<p>Receipt #{{ attempt.pk }} · {{ attempt.answers|length }} answers recorded.</p>
+{% if paper.subject_id %}<a href="{% url 'timetable' paper.subject.session_id %}">Semester timetable and result status</a> · {% elif paper.released_at %}<a href="{% url 'marksheet' paper.pk %}">View marksheet</a> · {% endif %}<a href="{% url 'dashboard' %}">My papers</a>
+{% endblock %}

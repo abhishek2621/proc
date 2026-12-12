@@ -1,0 +1,9 @@
+<section id="calibration" data-key="gaze-v1-{{ request.user.pk }}-{{ paper.pk }}">
+{% if not attempt_id %}<h2>Gaze calibration</h2>
+<p>Follow five dots with your eyes. Eye and head measurements stay in this browser. A sustained estimate outside your calibrated range creates a review alert.</p>{% endif %}
+<button type="button" id="calibrate" disabled>Calibrate gaze</button>
+<p role="status" id="calibration-status">{% if not attempt_id %}Enable the camera to calibrate. Complete all five dots before starting the exam.{% endif %}</p>
+<dialog id="gaze-target"><p id="gaze-instruction"></p><p id="gaze-feedback" role="status"></p><span id="gaze-dot"></span>
+<div id="gaze-preview"><video id="gaze-video" autoplay muted playsinline aria-label="Calibration camera preview"></video>
+<canvas id="eye-debug" width="160" height="120" aria-label="Eye corners and iris calibration preview"></canvas></div>
+<button type="button" id="cancel-calibration">Cancel calibration</button></dialog></section>

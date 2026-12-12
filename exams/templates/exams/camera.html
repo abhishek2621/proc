@@ -1,0 +1,19 @@
+{% extends "exams/base.html" %}
+{% load static %}
+{% block title %}Camera check{% endblock %}
+{% block extra_head %}{% if gaze_enabled %}<link rel="stylesheet" href="{% static 'exams/gaze/calibration.css' %}?v=gaze-5">{% endif %}{% endblock %}
+{% block content %}
+<h1>Camera check</h1>
+<p>{{ paper.title }} · {{ paper.duration_minutes }} minutes{% if paper.closes_at %} · Closes {{ paper.closes_at }} IST{% endif %}</p>
+<p>Your webcam stays on during the attempt. The paper owner or assigned invigilator can watch live, send warnings, and see your acknowledgement. Keep your speakers or headphones on for live voice warnings. Your microphone stays off. The app does not record the stream or create facial recognition profiles.</p>
+<p>Check your preview, then capture one photo for the exam start record. The exam administrator stores this photo in the private exam database. {% if retention_days %}The retention period is {{ retention_days }} days after the exam deadline.{% else %}The demo administrator removes photos after review.{% endif %}</p>
+<p>Camera or access problem? {{ support }}</p>
+<video id="preview" muted autoplay playsinline hidden style="width:min(100%,32rem)"></video>
+{% if gaze_enabled %}{% include "exams/gaze_calibration.html" %}{% endif %}
+<form id="camera-form" method="post">{% csrf_token %}
+<button id="enable" type="button">Enable camera</button>
+<button id="start" disabled>Capture photo and start exam</button>
+</form><p role="status" id="status">Your timer starts when the server accepts your photo.</p>
+{% if gaze_enabled %}<script type="module" src="{% static 'exams/gaze/calibration.js' %}?v=gaze-5"></script>{% endif %}
+<script defer src="{% static 'exams/camera.js' %}?v=6"></script>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "exams/base.html" %}{% block content %}<h1>Assign students · {{ exam.title }}</h1>{% for m in messages %}<p role="status">{{ m }}</p>{% endfor %}
+<form><label>Department <input name="department" value="{{ department }}"></label> <label>Semester <input type="number" min="1" name="semester" value="{{ semester }}"></label> <label>Roll number <input name="roll" value="{{ roll }}"></label> <button>Preview batch</button></form>
+<p>{{ count }} matching students</p><ul>{% for s in members %}<li>{{ s.roll_number }} · {{ s.department }} · Semester {{ s.semester }}</li>{% endfor %}</ul>
+{% if count %}<p>Showing up to 20 students.</p><form method="post">{% csrf_token %}<input type="hidden" name="department" value="{{ department }}"><input type="hidden" name="semester" value="{{ semester }}"><input type="hidden" name="roll" value="{{ roll }}"><button>Assign all {{ count }} matching students</button></form>{% endif %}{% endblock %}

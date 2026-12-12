@@ -1,0 +1,3 @@
+{% extends "exams/base.html" %}
+{% block content %}<h1>My papers</h1>
+{% if terms %}<h2>My semesters</h2><ul>{% for term,status in terms %}<li><a href="{% url 'timetable' term.pk %}">{{ term }}</a> · {{ status }}</li>{% endfor %}</ul><h2>Standalone papers</h2>{% endif %}<ul>{% for paper in papers %}<li><a href="{% url 'preview' paper.id %}">{{ paper.title }}</a> · {{ paper.status }} · {{ paper.duration_minutes }} minutes {% if paper.has_marksheet %}· <a href="{% url 'marksheet' paper.id %}">View marksheet</a>{% endif %}</li>{% empty %}<li>No published papers assigned.</li>{% endfor %}</ul>{% endblock %}

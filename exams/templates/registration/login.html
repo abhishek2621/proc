@@ -1,0 +1,5 @@
+{% extends "exams/base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}<h1>Student sign in</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<input type="hidden" name="next" value="{{ next }}"><button>Sign in</button></form>
+{% endblock %}

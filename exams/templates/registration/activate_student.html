@@ -1,0 +1,3 @@
+{% extends "exams/base.html" %}{% block content %}<h1>Set your student password</h1>
+{% if validlink %}<form method="post">{% csrf_token %}{{ form.as_p }}<button>Set password and continue to sign in</button></form>
+{% else %}<p>This activation link has expired or has already been used. Contact the exam administrator for account access.</p>{% endif %}{% endblock %}
