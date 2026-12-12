@@ -8,3 +8,7 @@ __pycache__/
 *.code-workspace
 .DS_Store
 
+
+# Windows desktop build outputs
+/build/
+/dist/
