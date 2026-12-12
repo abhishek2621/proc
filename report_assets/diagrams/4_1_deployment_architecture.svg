@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 470" width="1040" height="470">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15252b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="470" fill="#ffffff"/>
+  <rect x="10" y="10" width="1020" height="450" rx="10" fill="#ffffff" stroke="#b8c7c4" stroke-width="1"/>
+  <text x="520.0" y="38" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0f5b56" text-anchor="middle">Production Deployment &amp; Security Isolation Architecture</text>
+<rect x="35" y="65" width="225" height="130" rx="8" fill="#f3f9f8" stroke="#0f5b56" stroke-width="1.5"/>
+<text x="147" y="90" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f5b56" text-anchor="middle">Student Client Browser</text>
+<text x="147" y="114" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">HTML5 Exam + answers.js</text>
+<text x="147" y="132" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">localStorage Draft Mirror</text>
+<text x="147" y="150" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">WebRTC Media + Gaze Worker</text>
+<text x="147" y="170" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#4b5a60" text-anchor="middle">T-2s Auto-Flush + Telemetry</text>
+<rect x="35" y="255" width="225" height="125" rx="8" fill="#f7f4ec" stroke="#8c5308" stroke-width="1.5"/>
+<text x="147" y="280" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#8c5308" text-anchor="middle">Invigilator / Faculty Browser</text>
+<text x="147" y="304" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">Live /monitor/ Queue (5s JSON)</text>
+<text x="147" y="322" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">WebRTC Video + Voice Warning</text>
+<text x="147" y="340" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">TOTP 2FA Verified Session</text>
+<text x="147" y="358" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#4b5a60" text-anchor="middle">Admin &amp; Results Analytics</text>
+<rect x="335" y="110" width="200" height="195" rx="8" fill="#eef4fa" stroke="#1a4d7c" stroke-width="1.5"/>
+<text x="435" y="138" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1a4d7c" text-anchor="middle">Caddy 2 Edge Proxy</text>
+<text x="435" y="162" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">Automatic ACME TLS (443)</text>
+<text x="435" y="182" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">CSP ('wasm-unsafe-eval')</text>
+<text x="435" y="202" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#15252b" text-anchor="middle">Permissions-Policy:</text>
+<text x="435" y="218" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#15252b" text-anchor="middle">mic=(self) on /monitor/&lt;id&gt;/</text>
+<text x="435" y="234" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#15252b" text-anchor="middle">mic=() on Student Routes</text>
+<text x="435" y="256" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#4b5a60" text-anchor="middle">Max Body 2 MB | -Server</text>
+<text x="435" y="278" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#4b5a60" text-anchor="middle">HTTP -&gt; HTTPS Redirect</text>
+<rect x="335" y="335" width="200" height="105" rx="8" fill="#fdf4f4" stroke="#8f1d1d" stroke-width="1.5"/>
+<text x="435" y="360" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#8f1d1d" text-anchor="middle">coturn TURN / TURNS Relay</text>
+<text x="435" y="382" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">UDP/TCP 3478 | TLS 5349</text>
+<text x="435" y="400" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">Ephemeral HMAC-SHA1 Auth</text>
+<text x="435" y="418" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#4b5a60" text-anchor="middle">Encrypted P2P NAT Traversal</text>
+<rect x="595" y="70" width="215" height="255" rx="8" fill="#f3f9f8" stroke="#0f5b56" stroke-width="1.5"/>
+<text x="702" y="96" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0f5b56" text-anchor="middle">Gunicorn + Django 5.2</text>
+<text x="702" y="116" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#4b5a60" text-anchor="middle">systemd (127.0.0.1:8100)</text>
+<text x="702" y="140" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">WhiteNoise Manifest Static</text>
+<text x="702" y="160" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">__Host- Secure Cookies</text>
+<text x="702" y="180" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">django-axes (8 fails/15m)</text>
+<text x="702" y="200" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">StaffMFAMiddleware (TOTP)</text>
+<text x="702" y="220" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">Publish / Answer / Grade Services</text>
+<text x="702" y="240" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">Pillow Clean JPEG Re-Encode</text>
+<text x="702" y="260" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">SDP Broker (25s Lease)</text>
+<text x="702" y="282" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">PKCE OIDC SSO Client</text>
+<text x="702" y="304" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#4b5a60" text-anchor="middle">ProtectSystem=strict | UMask 0077</text>
+<rect x="855" y="70" width="155" height="195" rx="8" fill="#eef4fa" stroke="#1a4d7c" stroke-width="1.5"/>
+<text x="932" y="98" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a4d7c" text-anchor="middle">PostgreSQL 18</text>
+<text x="932" y="120" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">20 Entity Tables</text>
+<text x="932" y="140" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">SELECT FOR UPDATE</text>
+<text x="932" y="160" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">JSONB Snapshots</text>
+<text x="932" y="180" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">AttemptPhoto (bytea)</text>
+<text x="932" y="200" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">AttemptPresence (10s)</text>
+<text x="932" y="222" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#4b5a60" text-anchor="middle">Unix Socket /</text>
+<text x="932" y="238" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#4b5a60" text-anchor="middle">sslmode=verify-full</text>
+<rect x="855" y="290" width="155" height="120" rx="8" fill="#f7f4ec" stroke="#8c5308" stroke-width="1.5"/>
+<text x="932" y="316" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#8c5308" text-anchor="middle">Daily Maintenance</text>
+<text x="932" y="338" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#15252b" text-anchor="middle">deploy/maintenance.sh</text>
+<text x="932" y="358" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#15252b" text-anchor="middle">purge_exam_photos</text>
+<text x="932" y="376" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#15252b" text-anchor="middle">clearsessions</text>
+<text x="932" y="394" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#15252b" text-anchor="middle">clear_live_calls</text>
+<line x1="260" y1="130" x2="335" y2="165" stroke="#15252b" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="296" y="134" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" fill="#1a4d7c" text-anchor="middle">HTTPS</text>
+<line x1="260" y1="295" x2="335" y2="245" stroke="#15252b" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="296" y="260" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" fill="#1a4d7c" text-anchor="middle">HTTPS</text>
+<line x1="260" y1="175" x2="335" y2="370" stroke="#15252b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<line x1="260" y1="355" x2="335" y2="405" stroke="#15252b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<text x="285" y="326" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#8f1d1d" text-anchor="middle">DTLS/SRTP</text>
+<line x1="535" y1="205" x2="595" y2="205" stroke="#15252b" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="565" y="195" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#15252b" text-anchor="middle">127.0.0.1</text>
+<line x1="810" y1="168" x2="855" y2="168" stroke="#15252b" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="832" y="156" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#1a4d7c" text-anchor="middle">ACID</text>
+<line x1="932" y1="290" x2="932" y2="265" stroke="#15252b" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arr)"/>
+</svg>

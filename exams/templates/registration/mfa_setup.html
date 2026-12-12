@@ -1,0 +1,33 @@
+{% extends "exams/base.html" %}
+{% block title %}Staff 2FA setup{% endblock %}
+{% block content %}
+<h1>Staff two-factor authentication</h1>
+{% for m in messages %}<p role="status">{{ m }}</p>{% endfor %}
+{% if recovery_codes %}
+  <p><strong>{% if just_enabled %}Two-factor authentication is now enabled.{% else %}New recovery codes generated.{% endif %}</strong> Save these one-time recovery codes in a safe place; they will not be shown again:</p>
+  <ul>{% for code in recovery_codes %}<li><code>{{ code }}</code></li>{% endfor %}</ul>
+  <p><a href="{{ next }}">Continue</a></p>
+{% elif enabled %}
+  <p>Two-factor authentication is active on your account ({{ remaining_codes }} recovery codes remaining).</p>
+  <h2>Regenerate recovery codes</h2>
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="regenerate"><input type="hidden" name="next" value="{{ next }}">
+    <label>Current 6-digit code <input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label>
+    <button>Regenerate recovery codes</button>
+  </form>
+  {% if not mfa_required %}
+    <h2>Disable two-factor authentication</h2>
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="disable"><input type="hidden" name="next" value="{{ next }}">
+      <label>Current 6-digit code <input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label>
+      <button>Disable 2FA</button>
+    </form>
+  {% endif %}
+{% else %}
+  <p>Add this key to your authenticator app (Google Authenticator, 1Password, or Authy), then enter the 6-digit code to activate 2FA.</p>
+  <p>Setup key: <code>{{ secret }}</code></p>
+  <p>Provisioning URI: <code>{{ otpauth_uri }}</code></p>
+  <form method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+    <label>6-digit authenticator code <input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autofocus></label>
+    <button>Enable 2FA</button>
+  </form>
+{% endif %}
+{% endblock %}

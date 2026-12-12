@@ -1,4 +1,5 @@
 import json
+import secrets
 from datetime import timedelta
 
 from django.conf import settings
@@ -12,11 +13,19 @@ from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
-from .monitoring import ice_servers
-from .models import Attempt, LiveCall
+from .monitoring import ice_servers, paper_announcements
+from .models import Attempt, AttemptPhoto, ExamAccommodation, LiveCall
 from .services.answers import StaleAnswers, record_answers
 from .services.camera import clean_photo
 from .services.grading import exam_rows, presentation
+
+
+def _device_token(request):
+    token = request.session.get("exam_device_token")
+    if not token:
+        token = secrets.token_urlsafe(24)
+        request.session["exam_device_token"] = token
+    return token
 
 
 @never_cache
@@ -58,7 +67,7 @@ def preview(request, pk):
 @require_http_methods(["GET", "POST"])
 @transaction.atomic
 def camera(request, pk):
-    paper = get_object_or_404(request.user.published_papers.only("title", "duration_minutes", "opens_at", "closes_at"), pk=pk)
+    paper = get_object_or_404(request.user.published_papers.only("title", "duration_minutes", "opens_at", "closes_at", "exam_id"), pk=pk)
     attempts = Attempt.objects.filter(paper=paper, student=request.user)
     if attempts.exists():
         return redirect("attempt", pk=pk)
@@ -91,8 +100,16 @@ def camera(request, pk):
             deadline = min(deadline, paper.closes_at)
         if now >= deadline:
             return JsonResponse({"error": "This paper has closed."}, status=409)
-        attempts.get_or_create(paper=paper, student=request.user,
-                               defaults={"presentation": presentation(paper), "first_photo": photo, "started_at": now, "deadline": deadline})
+        accommodation = ExamAccommodation.objects.filter(exam_id=paper.exam_id, student=request.user).first()
+        if accommodation:
+            deadline = deadline + timedelta(minutes=accommodation.extra_minutes)
+        current, created = attempts.get_or_create(
+            paper=paper, student=request.user,
+            defaults={"presentation": presentation(paper), "started_at": now, "deadline": deadline,
+                      "session_token": _device_token(request)},
+        )
+        if created:
+            AttemptPhoto.objects.create(attempt=current, image=photo)
         return redirect("attempt", pk=pk)
     return render(request, "exams/camera.html", {"paper": paper, "support": settings.EXAM_SUPPORT,
                   "gaze_enabled": settings.GAZE_TRACKING_ENABLED, "retention_days": settings.PHOTO_RETENTION_DAYS})
@@ -105,7 +122,7 @@ def camera(request, pk):
 def attempt(request, pk):
     paper = get_object_or_404(request.user.published_papers.select_related("exam").only(
         "title", "questions", "duration_minutes", "semester", "paper_code", "exam__semester", "exam__paper_code"), pk=pk)
-    attempts = Attempt.objects.defer("first_photo").filter(student=request.user, paper=paper)
+    attempts = Attempt.objects.filter(student=request.user, paper=paper)
     if request.method == "POST":
         attempts = attempts.select_for_update()
     current = attempts.first()
@@ -120,6 +137,17 @@ def attempt(request, pk):
         repeated_submit = request.POST.get("action") == "submit" and current.submitted_at
         return render(request, "exams/receipt.html", {"paper": paper, "attempt": current},
                       status=409 if saving and not repeated_submit else 200)
+    token = _device_token(request)
+    if not current.session_token:
+        Attempt.objects.filter(pk=current.pk, session_token="").update(session_token=token)
+        current.refresh_from_db(fields=["session_token"])
+    if current.session_token != token:
+        error = "This attempt is active on another device. Ask your invigilator to approve a device transfer."
+        if ajax:
+            return JsonResponse({"error": error, "locked": True}, status=409)
+        return render(request, "exams/conflict.html", {
+            "error": error, "heading": "Attempt active on another device", "pk": pk,
+        }, status=409)
     if saving:
         try:
             record_answers(current, paper.questions, request.POST, now)
@@ -141,6 +169,7 @@ def attempt(request, pk):
     answered = sum(bool(row["selected"]) for row in rows)
     return render(request, "exams/attempt.html", {"paper": paper, "rows": rows, "revision": current.revision,
                   "answered_count": answered, "unanswered_count": len(rows) - answered,
+                  "announcements": paper_announcements(paper.pk),
                   "gaze_enabled": settings.GAZE_TRACKING_ENABLED, "gaze_threshold": settings.GAZE_THRESHOLD_MS, "attempt_id": current.pk, "ice": ice_servers(request.user, current.deadline),
                   "deadline_ms": int(current.deadline.timestamp()*1000),
                   "remaining_ms": int((current.deadline - now).total_seconds() * 1000)})

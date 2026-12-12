@@ -13,9 +13,14 @@ def record_answers(attempt, questions, form, now):
         if not choices:
             continue
         valid = {str(n) for n in range(1, len(question["options"]) + 1)}
-        if len(choices) != 1 or choices[0] not in valid:
-            raise ValidationError("Choose one listed option for each question.")
-        answers[str(index)] = choices[0]
+        if question.get("type") == "MULTI":
+            if any(c not in valid for c in choices) or len(set(choices)) != len(choices):
+                raise ValidationError("Choose listed options for each question.")
+            answers[str(index)] = sorted(choices, key=int)
+        else:
+            if len(choices) != 1 or choices[0] not in valid:
+                raise ValidationError("Choose one listed option for each question.")
+            answers[str(index)] = choices[0]
 
     flags = attempt.flagged_questions
     if "review_controls" in form:

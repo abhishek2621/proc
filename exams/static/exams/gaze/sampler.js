@@ -78,7 +78,7 @@ export function sampleVideo(video, observe, failed, debug = false, onReady = () 
                 busy = false;
                 if (capturedEpoch === epoch && !document.hidden && source === video.srcObject &&
                         performance.now()-capturedAt <= maxFrameAge) {
-                    observe(data.sample, capturedAt, data.points, true);
+                    observe(data.sample, capturedAt, data.points, true, data.faceCount);
                 } else observe(null, performance.now(), []);
             };
             deadline("The gaze model took too long to load.", 20000);

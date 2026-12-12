@@ -10,7 +10,7 @@ from django.test import override_settings
 from django.urls import reverse
 from django.utils import timezone
 
-from .models import Attempt, Exam
+from .models import Attempt, AttemptPhoto, Exam
 from .services.publish import publish
 
 
@@ -57,9 +57,9 @@ class TimedAttemptTests(TestCase):
         self.assertRedirects(self.client.post(self.camera, {"calibration": CALIBRATION, "photo": photo()}), self.attempt)
         row = Attempt.objects.get()
         self.assertEqual(row.deadline, self.paper.closes_at)
-        self.assertEqual(Image.open(BytesIO(row.first_photo)).format, "JPEG")
+        self.assertEqual(Image.open(BytesIO(row.photo.image)).format, "JPEG")
         self.assertRedirects(self.client.post(self.camera, {"calibration": CALIBRATION, "photo": photo()}), self.attempt)
-        self.assertContains(self.client.get(self.attempt), "Time remaining")
+        self.assertContains(self.client.get(self.attempt), f'data-attempt="{row.pk}"')
         self.assertEqual(Attempt.objects.get().started_at, row.started_at)
 
     def test_duration_without_close(self):
@@ -115,10 +115,10 @@ class TimedAttemptTests(TestCase):
         self.client.post(self.camera, {"calibration": CALIBRATION, "photo": photo()})
         Attempt.objects.update(deadline=timezone.now() - timedelta(days=10), answers={"1": "2"})
         call_command("purge_exam_photos", days=7)
-        self.assertTrue(Attempt.objects.get().first_photo)
+        self.assertTrue(AttemptPhoto.objects.filter(attempt__student=self.exam.students.get()).exists())
         call_command("purge_exam_photos", days=7, apply=True)
         row = Attempt.objects.get()
-        self.assertFalse(row.first_photo)
+        self.assertFalse(AttemptPhoto.objects.filter(attempt=row).exists())
         self.assertEqual(row.answers, {"1": "2"})
 
 
@@ -128,9 +128,10 @@ class AdminRecordTests(TestCase):
         paper = publish(Exam.objects.get().pk)
         student = User.objects.get(username="student1")
         start_photo = photo().read()
-        row = Attempt.objects.create(paper=paper, student=student, first_photo=start_photo,
+        row = Attempt.objects.create(paper=paper, student=student,
                                      started_at=timezone.now(), deadline=timezone.now()+timedelta(minutes=30),
                                      answers={"1": "2"})
+        AttemptPhoto.objects.create(attempt=row, image=start_photo)
         photo_url = reverse("admin:exams_attempt_photo", args=[row.pk])
         detail_url = reverse("admin:exams_attempt_change", args=[row.pk])
         self.client.force_login(User.objects.create_superuser("review-admin"))
@@ -149,7 +150,7 @@ class AdminRecordTests(TestCase):
             self.assertIn(self.client.get(photo_url).status_code, (302, 403))
             self.assertIn(self.client.get(detail_url).status_code, (302, 403))
         self.client.force_login(User.objects.get(username="review-admin"))
-        Attempt.objects.filter(pk=row.pk).update(first_photo=b"")
+        AttemptPhoto.objects.filter(attempt=row).delete()
         self.assertContains(self.client.get(detail_url), "No retained photo")
         self.assertEqual(self.client.get(photo_url).status_code, 404)
 
@@ -159,7 +160,7 @@ class AdminRecordTests(TestCase):
         students = User.objects.bulk_create([User(username=f"candidate-{n:04}") for n in range(1000)])
         paper.students.add(*students)
         now = timezone.now()
-        Attempt.objects.bulk_create([Attempt(paper=paper, student=user, first_photo=b"", started_at=now,
+        Attempt.objects.bulk_create([Attempt(paper=paper, student=user, started_at=now,
             deadline=now + timedelta(hours=1), submitted_at=now if n == 0 else None)
             for n, user in enumerate(students)])
         self.client.force_login(User.objects.create_superuser("directory-admin"))

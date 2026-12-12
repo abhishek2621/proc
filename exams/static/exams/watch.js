@@ -1,4 +1,4 @@
-import {description, peer, signal, warnings} from "./live.js";
+import {beacon, description, peer, signal, warnings} from "./live.js";
 
 const video = document.querySelector("#live-video");
 const status = document.querySelector("#video-status");
@@ -7,6 +7,9 @@ const start = document.querySelector("#watch");
 const stop = document.querySelector("#stop");
 const warn = document.querySelector("#warn");
 const delivery = document.querySelector("#delivery");
+const transfer = document.querySelector("#transfer");
+const transferStatus = document.querySelector("#transfer-status");
+const deviceStatus = document.querySelector("#device-status");
 let connection, generation, ended = false, startedAt = 0, lastContact = Date.now();
 
 const speak = document.querySelector("#speak");
@@ -115,6 +118,38 @@ warn.onsubmit = async event => {
     } catch (error) { delivery.textContent = error.message; }
     finally { button.disabled = ended; }
 };
+function renderTransfers(rows) {
+    const list = document.querySelector("#transfers");
+    if (!list) return;
+    const state = JSON.stringify(rows);
+    if (list.dataset.state === state) return;
+    list.dataset.state = state;
+    if (!rows.length) {
+        list.textContent = "No device transfers.";
+        return;
+    }
+    list.replaceChildren(...rows.map(row => {
+        const item = document.createElement("li");
+        item.textContent = new Date(row.approved_at).toLocaleString() + " · " +
+            row.approved_by__username + " · " + row.reason;
+        return item;
+    }));
+}
+transfer.onsubmit = async event => {
+    event.preventDefault();
+    const reason = document.querySelector("#transfer-reason");
+    const button = transfer.querySelector("button");
+    button.disabled = true;
+    try {
+        const result = await signal("transfer", {reason: reason.value});
+        close();
+        reason.value = "";
+        deviceStatus.textContent = "Unlocked · next active browser will bind.";
+        renderTransfers(result.transfers);
+        transferStatus.textContent = "Device transfer approved. Student may open the exam on a new device.";
+    } catch (error) { transferStatus.textContent = error.message; }
+    finally { button.disabled = ended; }
+};
 async function poll() {
     try {
         const current = generation;
@@ -126,7 +161,7 @@ async function poll() {
             const items = result.events.map(event => {
                 const item = document.createElement("li");
                 item.textContent = new Date(event.recorded_at).toLocaleString() +
-                    " · Possible look-away · " + event.seconds + " sec";
+                    " · " + (event.label || "Review alert") + " · " + event.seconds + " sec";
                 return item;
             });
             timeline.replaceChildren(...items);
@@ -134,6 +169,10 @@ async function poll() {
             timeline.dataset.latest = latest;
         }
         camera.textContent = result.camera;
+        deviceStatus.textContent = result.device_locked
+            ? "Locked to active student session."
+            : "Unlocked · next active browser will bind.";
+        renderTransfers(result.transfers || []);
         warnings(result.warnings);
         if (current && generation === current) {
             if (result.answer && !connection.remoteDescription) {
@@ -154,9 +193,19 @@ async function poll() {
             ended = true;
             close();
             warn.querySelector("button").disabled = true;
+            transfer.querySelector("button").disabled = true;
             status.textContent = "Live monitoring ended.";
         } else if (Date.now()-lastContact > 15000) close();
-    } finally { if (!ended) setTimeout(poll, 2000); }
+    } finally {
+        if (!ended) {
+            const delay = generation ? 2000 : (document.hidden ? 5000 : 2500 + Math.floor(Math.random() * 500));
+            setTimeout(poll, delay);
+        }
+    }
 }
-window.addEventListener("pagehide", () => { ended = true; close(); });
+window.addEventListener("pagehide", () => {
+    ended = true;
+    if (generation) beacon("stop", {generation});
+    close();
+});
 poll();

@@ -49,6 +49,7 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'exams.middleware.StaffMFAMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'axes.middleware.AxesMiddleware',
@@ -159,3 +160,14 @@ if not 1 <= GAZE_THRESHOLD_MS <= 3600000:
 
 # The exam editor posts one field per assigned student, plus the MCQ formset.
 DATA_UPLOAD_MAX_NUMBER_FIELDS = 10000
+
+STAFF_MFA_REQUIRED = os.environ.get("STAFF_MFA_REQUIRED", "0") == "1"
+
+SSO_ENABLED = os.environ.get("EXAM_SSO_ENABLED", "0") == "1"
+SSO_PROVIDER_NAME = os.environ.get("EXAM_SSO_NAME", "College SSO")
+SSO_CLIENT_ID = os.environ.get("EXAM_SSO_CLIENT_ID", "")
+SSO_CLIENT_SECRET = os.environ.get("EXAM_SSO_CLIENT_SECRET", "")
+SSO_AUTH_URL = os.environ.get("EXAM_SSO_AUTH_URL", "")
+SSO_TOKEN_URL = os.environ.get("EXAM_SSO_TOKEN_URL", "")
+SSO_USERINFO_URL = os.environ.get("EXAM_SSO_USERINFO_URL", "")
+SSO_SCOPES = os.environ.get("EXAM_SSO_SCOPES", "openid email profile")

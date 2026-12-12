@@ -14,6 +14,12 @@
 <button id="enable" type="button">Enable camera</button>
 <button id="start" disabled>Capture photo and start exam</button>
 </form><p role="status" id="status">Your timer starts when the server accepts your photo.</p>
+<dialog id="camera-retry" aria-labelledby="camera-retry-title" aria-describedby="camera-retry-message">
+<h2 id="camera-retry-title">Camera required to start</h2>
+<p id="camera-retry-message"></p>
+<button type="button" id="request-again">Try camera again</button>
+<form method="dialog" style="display:inline"><button>Cancel</button></form>
+</dialog>
 {% if gaze_enabled %}<script type="module" src="{% static 'exams/gaze/calibration.js' %}?v=gaze-5"></script>{% endif %}
-<script defer src="{% static 'exams/camera.js' %}?v=6"></script>
+<script defer src="{% static 'exams/camera.js' %}?v=8"></script>
 {% endblock %}

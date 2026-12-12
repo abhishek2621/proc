@@ -10,8 +10,19 @@ export async function signal(action, fields = {}) {
         throw Object.assign(new Error("Monitoring ended or access expired."), {ended: true});
     }
     const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "Monitoring request failed.");
+    if (!response.ok) {
+        if (result.locked) throw Object.assign(new Error(result.error || "Attempt locked to another device."), {ended: true, locked: true});
+        throw new Error(result.error || "Monitoring request failed.");
+    }
     return result;
+}
+
+export function beacon(action, fields = {}) {
+    const body = new FormData();
+    body.append("action", action);
+    body.append("csrfmiddlewaretoken", token);
+    for (const [key, value] of Object.entries(fields)) body.append(key, value);
+    navigator.sendBeacon?.(root.dataset.endpoint, body);
 }
 
 export function peer() {
@@ -55,6 +66,25 @@ export function warnings(rows, acknowledge) {
             button.onclick = () => acknowledge(warning.id);
             item.append(button);
         } else item.append(" · Awaiting acknowledgement");
+        list.append(item);
+    }
+}
+
+export function announcements(rows) {
+    const list = document.querySelector("#announcements");
+    if (!list) return;
+    const state = JSON.stringify(rows);
+    if (list.dataset.state === state) return;
+    list.dataset.state = state;
+    list.replaceChildren();
+    if (!rows.length) {
+        list.textContent = "No announcements.";
+        return;
+    }
+    for (const row of rows) {
+        const item = document.createElement("p");
+        const time = new Date(row.sent_at).toLocaleTimeString();
+        item.textContent = time + " · " + row.author__username + " · " + row.message;
         list.append(item);
     }
 }

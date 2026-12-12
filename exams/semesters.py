@@ -72,17 +72,30 @@ def final_sheet(request, pk):
         Prefetch("subjects",queryset=SemesterSubject.objects.select_related("paper"))),pk=pk)
     if not term_state(term,timezone.now())[0]:
         raise Http404
-    attempts = dict(Attempt.objects.filter(student=request.user,paper__subject__session=term).values_list("paper_id","answers"))
+    attempts = {
+        r["paper_id"]: r
+        for r in Attempt.objects.filter(student=request.user, paper__subject__session=term).values(
+            "paper_id", "answers", "review_status", "review_note"
+        )
+    }
+    withheld = next((a for a in attempts.values() if a["review_status"] == Attempt.ReviewStatus.UNDER_REVIEW), None)
+    if withheld:
+        return render(request, "exams/withheld.html", {"term": term, "attempt": withheld})
     rows = []
     total = maximum = credits = earned = weighted = 0
     for subject in term.subjects.all():
         paper = subject.paper
-        absent = paper.pk not in attempts
-        marks = grade(paper, attempts.get(paper.pk,{}))
-        score, possible = marks["score"], marks["total"]
-        percent = Decimal(100*score)/possible
+        entry = attempts.get(paper.pk)
+        absent = entry is None
+        disqualified = bool(entry and entry["review_status"] == Attempt.ReviewStatus.DISQUALIFIED)
+        marks = grade(paper, entry["answers"] if entry else {})
+        score = Decimal("0") if disqualified else Decimal(str(marks["score"]))
+        possible = Decimal(str(marks["total"]))
+        percent = max(Decimal("0"), Decimal(100) * score / possible)
         if absent:
             letter, points = "AB", 0
+        elif disqualified:
+            letter, points = "DQ", 0
         else:
             _, letter, points = next(rule for rule in term.grade_scale if percent>=rule[0])
         total += score
@@ -90,8 +103,8 @@ def final_sheet(request, pk):
         credits += subject.credits
         earned += subject.credits if points else 0
         weighted += points*subject.credits
-        rows.append((subject.code,subject.title,subject.credits,possible,"AB" if absent else score,letter,points,
-                     "Absent" if absent else ("Pass" if points else "Fail")))
+        status_text = "Absent" if absent else ("Disqualified" if disqualified else ("Pass" if points else "Fail"))
+        rows.append((subject.code,subject.title,subject.credits,possible,"AB" if absent else score,letter,points,status_text))
     summary = {"total":total,"maximum":maximum,"percentage":f"{100*total/maximum:.2f}","earned":earned,
         "credits":credits,"sgpa":f"{weighted/credits:.2f}","outcome":"Pass" if earned==credits else "Not passed"}
     profile = StudentProfile.objects.filter(user=request.user).first()

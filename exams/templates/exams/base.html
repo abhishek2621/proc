@@ -12,6 +12,6 @@ th,td{text-align:left;padding:.45rem} #warnings button{margin-left:.5rem}
 </style>{% block extra_head %}{% endblock %}</head><body><header><strong>Online Examination System</strong>
 {% if user.is_staff and perms.exams.change_exam %}<a href="{% url 'results' %}">Results dashboard</a>{% endif %}
 {% if user.is_staff and perms.exams.change_exam %}<a href="{% url 'admin:exams_exam_changelist' %}">Exam control</a>{% endif %}
-{% if user.is_staff %}<a href="{% url 'monitor' %}">Live monitoring</a>{% endif %}
+{% if user.is_staff %}<a href="{% url 'monitor' %}">Live monitoring</a> <a href="{% url 'mfa-setup' %}">2FA</a>{% endif %}
 {% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}{{ user.username }} <button>Log out</button></form>{% endif %}
 </header><main>{% block content %}{% endblock %}</main></body></html>

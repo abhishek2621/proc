@@ -48,7 +48,7 @@ class LiveVideoBrowserTest(StaticLiveServerTestCase):
                 self.assertTrue(student.locator("#question-1").evaluate("q => q === document.activeElement"))
                 faculty.goto(self.live_server_url + reverse("paper-results", args=[paper.pk]))
                 faculty.get_by_label("Additional minutes").fill("10")
-                faculty.get_by_label("Reason").fill("Approved extra time")
+                faculty.get_by_role("group", name="student1 · deadline", exact=False).get_by_label("Reason").fill("Approved extra time")
                 faculty.get_by_role("button",name="Approve extra time").click()
                 student.get_by_text("Extra time approved.",exact=False).wait_for(timeout=10000)
                 student.locator("#question-1").get_by_text("Next question").press("Enter")

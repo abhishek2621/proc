@@ -49,7 +49,7 @@ self.onmessage = async ({data}) => {
         if (sample && (!visibleEye(frame,mesh,33,133,159,145) || !visibleEye(frame,mesh,362,263,386,374))) {
             sample = null;
         }
-        postMessage({sample, points});
+        postMessage({sample, points, faceCount: result.faceLandmarks?.length ?? 0});
     } catch (error) {
         postMessage({error: error.message || "Landmark processing unavailable"});
     } finally { frame?.close(); }

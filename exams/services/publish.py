@@ -30,7 +30,16 @@ def publish(exam_id):
         shuffle_questions=exam.shuffle_questions, shuffle_options=exam.shuffle_options,
         duration_minutes=exam.duration_minutes,
         opens_at=subject.opens_at if subject else exam.opens_at, closes_at=subject.closes_at if subject else exam.closes_at,
-        questions=[{"prompt": q.prompt, "options": q.options} for q in questions],
+        questions=[
+            {
+                "prompt": q.prompt,
+                "options": q.options,
+                "type": q.question_type,
+                "marks": str(q.marks),
+                "negative_marks": str(q.negative_marks),
+            }
+            for q in questions
+        ],
         answer_key=[q.key for q in questions],
     )
     paper.students.set(students)

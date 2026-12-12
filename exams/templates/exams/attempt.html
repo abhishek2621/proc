@@ -33,16 +33,19 @@
         <a href="#question-{{ forloop.counter }}" data-flagged="{{ row.flagged|yesno:'true,false' }}" data-answered="{{ row.selected|yesno:'true,false,false' }}" aria-label="Question {{ forloop.counter }}, {% if row.selected %}answered{% else %}unanswered{% endif %}">{{ forloop.counter }}</a>
       {% endfor %}</nav>
     </details>
-    <section id="live" data-endpoint="{% url 'student-signal' attempt_id %}">
+    <section id="live" data-endpoint="{% url 'student-signal' attempt_id %}" data-events="{% url 'attempt-events' attempt_id %}">
       <p id="camera-status" role="status">Connecting your camera…</p>
       <button id="retry" type="button" hidden>Reconnect camera</button>
-      <p id="video-status">Checking monitoring connection…</p>
+      <div id="video-status" role="status"></div>
       <audio id="faculty-audio" autoplay></audio>
       <button id="enable-sound" type="button" hidden>Enable live warning sound</button>
+      <button id="enter-fullscreen" type="button" hidden>Enter fullscreen</button>
+      <p id="proctor-notice" role="status"></p>
       {% if gaze_enabled %}<p id="gaze-state" data-key="gaze-v1-{{ request.user.pk }}-{{ paper.pk }}" data-threshold="{{ gaze_threshold }}"
          data-events="{% url 'attempt-events' attempt_id %}">Gaze tracking unavailable</p>
       <button id="restart-tracker" type="button" hidden>Restart gaze tracking</button>
       {% include "exams/gaze_calibration.html" %}{% endif %}
+      <h3>Paper announcements</h3><div id="announcements" aria-live="polite">{% for a in announcements %}<p>{{ a.sent_at|date:"H:i:s" }} · {{ a.author__username }} · {{ a.message }}</p>{% empty %}No announcements.{% endfor %}</div>
       <h3>Invigilator warnings</h3><div id="warnings" aria-live="polite"></div>
     </section>
   </div>
@@ -51,7 +54,7 @@
 <div class="paper-toolbar"><h2>Question paper</h2><span id="save-status" role="status">Autosave enabled</span></div>
 {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
 
-<form id="answers" method="post"><input type="hidden" name="revision" value="{{ revision }}">{% csrf_token %}
+<form id="answers" method="post" data-attempt="{{ attempt_id }}"><input type="hidden" name="revision" value="{{ revision }}">{% csrf_token %}
 <input type="hidden" name="review_controls" value="1">
 {% include "exams/questions.html" %}
 <div class="exam-actions"><button>Save answers</button>
@@ -61,8 +64,9 @@
 {{ ice|json_script:"ice" }}
 {% if gaze_enabled %}<script type="module" src="{% static 'exams/gaze/calibration.js' %}?v=gaze-5"></script>
 <script type="module" src="{% static 'exams/gaze/attempt.js' %}?v=gaze-5"></script>{% endif %}
-<script type="module" src="{% static 'exams/student-live.js' %}?v=time-3"></script>
+<script type="module" src="{% static 'exams/student-live.js' %}?v=time-6"></script>
 <script defer src="{% static 'exams/palette.js' %}"></script>
-<script defer src="{% static 'exams/answers.js' %}"></script>
-<script defer src="{% static 'exams/timer.js' %}?v=time-3"></script>
+<script defer src="{% static 'exams/answers.js' %}?v=draft-2"></script>
+<script defer src="{% static 'exams/timer.js' %}?v=time-4"></script>
+<script defer src="{% static 'exams/proctor-events.js' %}?v=2"></script>
 {% endblock %}

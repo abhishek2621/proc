@@ -18,7 +18,7 @@
 {% if paper.paper_code %}<dt>Paper code</dt><dd>{{ paper.paper_code }}</dd>{% endif %}
 {% if paper.semester %}<dt>Semester</dt><dd>{{ paper.semester }}</dd>{% endif %}
 <dt>Attempt</dt><dd>#{{ attempt.pk }}</dd><dt>Released</dt><dd>{{ paper.released_at }}</dd></dl>
-<table><tr><th scope="row">Correct</th><td>{{ marks.score }}</td></tr><tr><th scope="row">Incorrect</th><td>{{ marks.wrong }}</td></tr>
+<table><tr><th scope="row">Correct</th><td>{{ marks.correct }}</td></tr><tr><th scope="row">Incorrect</th><td>{{ marks.wrong }}</td></tr>
 <tr><th scope="row">Unanswered</th><td>{{ marks.blank }}</td></tr><tr><th scope="row">Score</th><td><strong>{{ marks.score }} / {{ marks.total }}</strong></td></tr></table></article>
 <div class="sheet-actions"><button type="button" id="print-sheet">Print / save PDF</button><a href="?export=csv">Download marksheet (CSV)</a><a href="{% url 'dashboard' %}">My papers</a></div>
 <script defer src="{% static 'exams/marksheet.js' %}"></script>{% endblock %}

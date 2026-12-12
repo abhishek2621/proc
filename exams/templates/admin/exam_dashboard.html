@@ -1,5 +1,5 @@
 {% extends "admin/index.html" %}
-{% block content %}<p>{% if user.is_staff and perms.exams.change_exam %}<a href="{% url 'results' %}">Results dashboard</a>{% endif %}</p>
+{% block content %}<p>{% if user.is_staff and perms.exams.change_exam %}<a href="{% url 'results' %}">Results dashboard</a> &nbsp;·&nbsp; <a href="{% url 'bank-import' %}">Import bank questions (CSV)</a>{% endif %}{% if user.is_staff %} &nbsp;·&nbsp; <a href="{% url 'mfa-setup' %}">2FA security</a>{% endif %}</p>
 {% if user.is_superuser %}
 <div class="module"><h2>Account directories</h2><p>
 <a href="{% url 'admin:auth_user_changelist' %}?role=student">Students</a> · <a href="{% url 'student-import' %}">Import student CSV</a> &nbsp;·&nbsp;

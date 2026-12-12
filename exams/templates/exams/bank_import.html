@@ -1,0 +1,8 @@
+{% extends "exams/base.html" %}{% block content %}<h1>Import bank questions</h1>
+{% for m in messages %}<p role="status">{{ m }}</p>{% endfor %}{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<p>UTF-8 CSV header: <code>{{ columns }}</code></p>
+<p>Leave <code>marks</code> or <code>negative_marks</code> blank to default to <code>1.00</code> and <code>0.00</code>. Multiple letters in <code>key</code> (for example <code>AC</code>) create a multiple-select question.</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}<label>Question CSV <input type="file" name="file" accept=".csv" required></label><button>Preview import</button></form>
+{% if preview %}<h2>Preview</h2><p>{{ valid }} valid · {{ errors|length }} invalid</p>
+<table><tr><th>Subject</th><th>Unit</th><th>Type</th><th>Key</th><th>Marks</th><th>Negative</th><th>Prompt</th></tr>{% for q in sample %}<tr><td>{{ q.subject }}</td><td>{{ q.unit }}</td><td>{{ q.question_type }}</td><td>{{ q.key }}</td><td>{{ q.marks }}</td><td>{{ q.negative_marks }}</td><td>{{ q.prompt }}</td></tr>{% endfor %}</table><p>Showing up to 20 valid rows.</p>
+{% if errors %}<ul>{% for line,prompt,msg in errors %}<li>Row {{ line }} · {{ prompt }} · {{ msg }}</li>{% endfor %}</ul>{% else %}<form method="post">{% csrf_token %}<input type="hidden" name="token" value="{{ token }}"><button name="action" value="confirm">Import {{ valid }} questions</button></form>{% endif %}{% endif %}{% endblock %}

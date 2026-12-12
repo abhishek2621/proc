@@ -1,9 +1,9 @@
 {% for question in rows %}
   <fieldset id="question-{{ forloop.counter }}" tabindex="-1">
-    <legend><span class="question-index">Question {{ forloop.counter|stringformat:"02d" }}</span>{{ question.prompt }}</legend>
+    <legend><span class="question-index">Question {{ forloop.counter|stringformat:"02d" }} · +{{ question.marks }} mark{% if question.marks != 1 %}s{% endif %}{% if question.negative_marks %} · -{{ question.negative_marks }} negative{% endif %}{% if question.type == "MULTI" %} · Select all that apply{% endif %}</span>{{ question.prompt }}</legend>
     <ol class="answer-options">
       {% for value,option in question.options %}
-        <li><label><input type="radio" name="question-{{ question.number }}" value="{{ value }}"{% if question.selected == value %} checked{% endif %}> <span class="option-letter">{% cycle "A" "B" "C" "D" %}</span> <span>{{ option }}</span></label></li>
+        <li><label>{% if question.type == "MULTI" %}<input type="checkbox" name="question-{{ question.number }}" value="{{ value }}"{% if value in question.selected_list %} checked{% endif %}>{% else %}<input type="radio" name="question-{{ question.number }}" value="{{ value }}"{% if question.selected == value %} checked{% endif %}>{% endif %} <span class="option-letter">{% cycle "A" "B" "C" "D" %}</span> <span>{{ option }}</span></label></li>
       {% endfor %}
     </ol>
     <div class="question-actions">

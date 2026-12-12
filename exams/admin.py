@@ -14,7 +14,7 @@ from django.utils.html import format_html, format_html_join
 from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied, ValidationError
 
-from .models import Attempt, AttemptEvent, BankQuestion, SemesterSession, SemesterSubject, StudentProfile, Exam, LiveCall, MonitorWarning, PublishedPaper, Question
+from .models import Attempt, AttemptEvent, AttemptPhoto, CampusIdentity, BankQuestion, DeviceTransfer, ExamAccommodation, SemesterSession, SemesterSubject, StaffMFA, StudentProfile, Exam, LiveCall, MonitorWarning, PaperAnnouncement, PublishedPaper, Question
 from .services.publish import publish
 
 
@@ -70,9 +70,9 @@ class ProfileAdmin(admin.ModelAdmin):
 
 @admin.register(BankQuestion)
 class BankAdmin(admin.ModelAdmin):
-    list_display = ["prompt","subject","unit"]
+    list_display = ["prompt", "subject", "unit", "question_type", "marks", "negative_marks"]
     search_fields = ["prompt","subject","unit"]
-    list_filter = ["subject","unit"]
+    list_filter = ["subject", "unit", "question_type"]
     exclude = ["owner"]
 
     def has_module_permission(self, request):
@@ -307,16 +307,31 @@ class PublishedPaperAdmin(RecordAdmin):
 
 @admin.register(Attempt)
 class AttemptAdmin(RecordAdmin):
-    list_display = ["id", "student", "paper_title", "started_at", "deadline", "submitted_at", "camera_status"]
+    list_display = ["id", "student", "paper_title", "started_at", "deadline", "submitted_at", "review_status", "camera_status"]
     search_fields = ["student__username", "student__first_name", "student__last_name", "paper__title", "paper__paper_code"]
-    list_filter = ["paper__semester", "camera_status", "started_at", "submitted_at"]
+    list_filter = ["paper__semester", "review_status", "presence__camera_status", "started_at", "submitted_at"]
     ordering = ["-pk"]
     fields = ["id", "student", "paper", "started_at", "deadline", "submitted_at", "revision",
-              "answer_sheet", "flagged_questions", "camera_status", "camera_seen_at", "start_photo"]
+              "review_status", "review_note", "reviewed_by", "reviewed_at",
+              "device_locked", "answer_sheet", "flagged_questions", "camera_status", "camera_seen_at", "start_photo"]
     readonly_fields = fields
 
     def get_queryset(self, request):
-        return super().get_queryset(request).select_related("paper", "student").defer("first_photo", "answers", "flagged_questions", "paper__questions", "paper__answer_key")
+        return super().get_queryset(request).select_related("paper", "student", "presence").defer("answers", "flagged_questions", "paper__questions", "paper__answer_key")
+
+    @admin.display(boolean=True, description="Device locked")
+    def device_locked(self, obj):
+        return bool(obj.session_token)
+
+    @admin.display(description="Camera status", ordering="presence__camera_status")
+    def camera_status(self, obj):
+        presence = getattr(obj, "presence", None)
+        return presence.camera_status if presence else "waiting"
+
+    @admin.display(description="Camera seen at", ordering="presence__camera_seen_at")
+    def camera_seen_at(self, obj):
+        presence = getattr(obj, "presence", None)
+        return presence.camera_seen_at if presence else None
 
     @admin.display(description="Paper", ordering="paper__title")
     def paper_title(self, obj):
@@ -329,7 +344,12 @@ class AttemptAdmin(RecordAdmin):
             choice = obj.answers.get(str(number))
             options = question["options"]
             answer = "Unanswered"
-            if choice in [str(i) for i in range(1, len(options) + 1)]:
+            valid = {str(i) for i in range(1, len(options) + 1)}
+            if isinstance(choice, list):
+                picked = [options[int(c) - 1] for c in choice if c in valid]
+                if picked:
+                    answer = ", ".join(picked)
+            elif choice in valid:
                 answer = options[int(choice) - 1]
             rows.append((number, question["prompt"], answer))
         return format_html_join("", "<p><strong>{}. {}</strong><br>{}</p>", rows)
@@ -340,7 +360,7 @@ class AttemptAdmin(RecordAdmin):
 
     @admin.display(description="Start photo")
     def start_photo(self, obj):
-        if not obj.first_photo:
+        if not AttemptPhoto.objects.filter(attempt_id=obj.pk).exclude(image=b"").exists():
             return "No retained photo"
         return format_html('<a href="{}">Open start photo (JPEG)</a>',
                            reverse("admin:exams_attempt_photo", args=[obj.pk]))
@@ -348,7 +368,7 @@ class AttemptAdmin(RecordAdmin):
     def photo(self, request, pk):
         if not self.has_view_permission(request):
             raise PermissionDenied
-        photo = Attempt.objects.filter(pk=pk).values_list("first_photo", flat=True).first()
+        photo = AttemptPhoto.objects.filter(attempt_id=pk).values_list("image", flat=True).first()
         if not photo:
             raise Http404
         response = HttpResponse(bytes(photo), content_type="image/jpeg")
@@ -361,7 +381,7 @@ class MonitoringRecordAdmin(RecordAdmin):
     list_select_related = ["attempt__student", "attempt__paper"]
 
     def get_queryset(self, request):
-        return super().get_queryset(request).defer("attempt__first_photo", "attempt__answers",
+        return super().get_queryset(request).defer("attempt__answers",
             "attempt__flagged_questions", "attempt__paper__questions", "attempt__paper__answer_key")
 
     @admin.display(ordering="attempt__student__username")
@@ -393,6 +413,84 @@ class EventAdmin(MonitoringRecordAdmin):
 class LiveCallAdmin(MonitoringRecordAdmin):
     list_display = ["id", "student", "paper", "reviewer", "last_seen"]
     fields = ["attempt", "student", "paper", "reviewer", "last_seen"]
+    readonly_fields = fields
+
+
+@admin.register(DeviceTransfer)
+class DeviceTransferAdmin(MonitoringRecordAdmin):
+    list_display = ["id", "student", "paper", "approved_by", "reason", "approved_at"]
+    list_filter = ["approved_at"]
+    fields = ["attempt", "student", "paper", "approved_by", "reason", "approved_at"]
+    readonly_fields = fields
+
+
+@admin.register(ExamAccommodation)
+class AccommodationAdmin(admin.ModelAdmin):
+    list_display = ["exam", "student", "extra_minutes", "approved_by", "created_at"]
+    search_fields = ["exam__title", "student__username", "reason"]
+    exclude = ["approved_by"]
+
+    def has_module_permission(self, request):
+        return request.user.has_perm("exams.change_exam")
+
+    def has_view_permission(self, request, obj=None):
+        return self.has_module_permission(request) and (
+            obj is None or request.user.is_superuser or obj.exam.owner_id == request.user.pk
+        )
+
+    has_change_permission = has_view_permission
+    has_delete_permission = has_view_permission
+
+    def has_add_permission(self, request):
+        return self.has_module_permission(request)
+
+    def get_queryset(self, request):
+        qs = super().get_queryset(request).select_related("exam", "student", "approved_by")
+        return qs if request.user.is_superuser else qs.filter(exam__owner=request.user)
+
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        if db_field.name == "exam" and not request.user.is_superuser:
+            kwargs["queryset"] = Exam.objects.filter(owner=request.user)
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
+
+    def save_model(self, request, obj, form, change):
+        obj.approved_by = request.user
+        super().save_model(request, obj, form, change)
+
+
+@admin.register(PaperAnnouncement)
+class AnnouncementAdmin(RecordAdmin):
+    list_display = ["id", "paper", "author", "message", "sent_at"]
+    search_fields = ["paper__title", "author__username", "message"]
+    list_filter = ["sent_at"]
+    fields = ["paper", "author", "message", "sent_at"]
+    readonly_fields = fields
+
+
+@admin.register(CampusIdentity)
+class CampusIdentityAdmin(admin.ModelAdmin):
+    list_display = ["user", "provider", "subject"]
+    search_fields = ["user__username", "subject"]
+    raw_id_fields = ["user"]
+
+    def has_module_permission(self, request):
+        return request.user.is_superuser
+
+    def has_add_permission(self, request):
+        return request.user.is_superuser
+
+    def has_change_permission(self, request, obj=None):
+        return request.user.is_superuser
+
+    has_delete_permission = has_view_permission = has_change_permission
+
+
+@admin.register(StaffMFA)
+class StaffMFAAdmin(RecordAdmin):
+    list_display = ["user", "enabled", "confirmed_at"]
+    search_fields = ["user__username"]
+    list_filter = ["enabled"]
+    fields = ["user", "enabled", "confirmed_at"]
     readonly_fields = fields
 
 

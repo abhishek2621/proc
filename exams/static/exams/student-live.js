@@ -1,4 +1,4 @@
-import {description, peer, signal, warnings} from "./live.js";
+import {announcements, description, peer, signal, warnings} from "./live.js";
 
 const video = document.querySelector("#live-video");
 const camera = document.querySelector("#camera-status");
@@ -42,7 +42,7 @@ async function openCamera() {
     stream?.getTracks().forEach(track => track.stop());
     try {
         const media = await navigator.mediaDevices.getUserMedia({
-            video: {width: {ideal: 960}, height: {ideal: 720}, frameRate: {ideal: 12, max: 18}}, audio: false
+            video: {width: {ideal: 960}, height: {ideal: 720}, frameRate: {ideal: 12}}, audio: false
         });
         if (ended) { media.getTracks().forEach(track => track.stop()); return; }
         stream = media;
@@ -72,6 +72,7 @@ async function acknowledge(id) {
     catch { status.textContent = "Acknowledgement pending. Please retry."; }
 }
 async function poll() {
+    let fast = false;
     try {
         const track = stream?.getVideoTracks()[0];
         const ready = track?.readyState === "live" && !track.muted;
@@ -80,6 +81,7 @@ async function poll() {
         if (ended) return;
         window.dispatchEvent(new CustomEvent("exam-deadline", {detail:result.deadline_ms}));
         warnings(result.warnings, acknowledge);
+        announcements(result.announcements || []);
         const call = result.call;
         if (generation !== call?.generation || !ready) disconnect();
         if (ready && call?.offer && !connection) {
@@ -96,14 +98,14 @@ async function poll() {
             const sdp = await description(connection, await connection.createAnswer());
             await signal("answer", {generation, sdp});
         }
-        if (connection?.connectionState === "connected") status.textContent = "Live viewer: " + call.reviewer;
-        else status.textContent = call ? "Invigilator connecting: " + call.reviewer : "No invigilator viewing.";
+        fast = Boolean(call && connection?.connectionState !== "connected");
+        status.textContent = "";
     } catch (error) {
         status.textContent = error.ended ? error.message : "Monitoring connection interrupted. Reconnecting…";
         if (error.ended) stop();
         else if (Date.now() - lastContact > 15000 || connection?.connectionState !== "connected") disconnect();
     } finally {
-        if (!ended) setTimeout(poll, 2000);
+        if (!ended) setTimeout(poll, fast ? 1500 : 3000 + Math.floor(Math.random() * 500));
     }
 }
 retry.onclick = openCamera;

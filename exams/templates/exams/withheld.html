@@ -1,0 +1,17 @@
+{% extends "exams/base.html" %}
+{% block title %}Result withheld · {% if paper %}{{ paper.title }}{% else %}{{ term }}{% endif %}{% endblock %}
+{% block content %}
+<h1>{% if attempt.review_status == "DISQUALIFIED" %}Attempt disqualified{% else %}Result withheld pending review{% endif %}</h1>
+<p>
+  {% if paper %}<strong>{{ paper.title }}</strong>{% else %}<strong>{{ term }}</strong>{% endif %}
+</p>
+<p>
+  {% if attempt.review_status == "DISQUALIFIED" %}
+    This attempt has been disqualified following invigilation review, so no marksheet is issued.
+  {% else %}
+    Your marksheet is currently withheld pending invigilation review. Contact the examination cell for updates.
+  {% endif %}
+</p>
+{% if attempt.review_note %}<p>Note: {{ attempt.review_note }}</p>{% endif %}
+<p><a href="{% url 'dashboard' %}">My papers</a></p>
+{% endblock %}

@@ -4,12 +4,21 @@
 {% if paper.released_at %}<p>{% if paper.subject_id %}Marks finalized{% else %}Released{% endif %} {{ paper.released_at }} by {{ paper.released_by }}</p>
 {% if user.is_superuser and not paper.subject_id %}<a href="{% url 'export-results' %}?paper={{ paper.pk }}">Download paper marks (CSV)</a>{% endif %}
 {% else %}<form method="post" action="{% url 'release' paper.pk %}">{% csrf_token %}{% if paper.subject_id %}<p>Finalize after the subject closes. Students receive their combined result on the semester result date.</p><button>Finalize subject marks</button>{% else %}<p>Releasing results closes this paper to new attempts and makes completed marksheets visible to students.</p><button>Release results</button>{% endif %}</form>{% endif %}
-<h2>Completed attempts</h2><p>One mark per correct answer. Incorrect and unanswered questions score zero.</p>
-<table><tr><th>Student</th><th>Score</th><th>Incorrect</th><th>Unanswered</th></tr>{% for row in page %}<tr><td>{{ row.student__username }}</td><td>{{ row.score }} / {{ row.total }}</td><td>{{ row.wrong }}</td><td>{{ row.blank }}</td></tr>{% empty %}<tr><td colspan="4">No completed attempts.</td></tr>{% endfor %}</table>{% include "exams/page_links.html" %}
+<h2>Completed attempts</h2><p>Marks follow each question's positive and negative weights (default +1 / 0). Unanswered questions score zero.</p>
+<table><tr><th>Student</th><th>Score</th><th>Incorrect</th><th>Unanswered</th><th>Review status</th><th></th></tr>{% for row in page %}<tr><td>{{ row.student__username }}</td><td>{{ row.score }} / {{ row.total }}</td><td>{{ row.wrong }}</td><td>{{ row.blank }}</td><td>{{ row.review_label }}{% if row.review_note %} · {{ row.review_note }}{% endif %}</td><td><a href="{% url 'watch' row.id %}">Open review</a></td></tr>{% empty %}<tr><td colspan="6">No completed attempts.</td></tr>{% endfor %}</table>{% include "exams/page_links.html" %}
 <h2>Question analysis</h2><p>Based on submitted attempts and saved answers from expired attempts.</p><table><tr><th>Question</th><th>Attempted</th><th>Correct</th><th>Most frequent wrong answer(s)</th></tr>{% for q,answered,correct,wrong,count in analysis %}<tr><td>{{ forloop.counter }}. {{ q }}</td><td>{{ answered }}</td><td>{{ correct }}</td><td>{{ wrong }}{% if count %} ({{ count }} each){% endif %}</td></tr>{% endfor %}</table>
 <h2>Extra time approvals</h2><p>An approved extension can carry an active attempt past the paper closing time.</p>
 {% for row in active_page %}<form method="post" action="{% url 'extend' paper.pk row.id %}">{% csrf_token %}<fieldset><legend>{{ row.student__username }} · deadline {{ row.deadline }}</legend><input type="hidden" name="previous" value="{{ row.deadline.isoformat }}"><label>Additional minutes <input name="minutes" type="number" min="1" max="180" required></label> <label>Reason <input name="reason" required maxlength="240"></label> <button>Approve extra time</button></fieldset></form>{% empty %}<p>No active attempts.</p>{% endfor %}
 {% if active_page.has_previous %}<a href="{% querystring active_page=active_page.previous_page_number %}">Previous active attempts</a>{% endif %} {% if active_page.has_next %}<a href="{% querystring active_page=active_page.next_page_number %}">Next active attempts</a>{% endif %}
 {% if changes %}<h3>Approval history</h3><ul>{% for c in changes %}<li>{{ c.approved_at }} · {{ c.attempt.student }} · {{ c.previous_deadline }} → {{ c.new_deadline }} · {{ c.approved_by }} · {{ c.reason }}</li>{% endfor %}</ul>{% endif %}
 {% if changes.has_previous %}<a href="{% querystring audit_page=changes.previous_page_number %}">Previous approvals</a>{% endif %} {% if changes.has_next %}<a href="{% querystring audit_page=changes.next_page_number %}">Next approvals</a>{% endif %}
+<h2>Pre-approved extra time accommodations</h2>
+<p>Grant extra minutes before a candidate starts their attempt. Applied automatically on start.</p>
+<form method="post" action="{% url 'accommodate' paper.pk %}">{% csrf_token %}
+<label>Student username <input name="username" required placeholder="Roll number / username"></label>
+<label>Extra minutes <input name="minutes" type="number" min="1" max="180" required></label>
+<label>Reason <input name="reason" required maxlength="240"></label>
+<button>Save accommodation</button>
+</form>
+{% if accommodations %}<ul>{% for a in accommodations %}<li>{{ a.student.username }} · +{{ a.extra_minutes }} min · {{ a.approved_by.username }} · {{ a.reason }}</li>{% endfor %}</ul>{% endif %}
 {% endblock %}

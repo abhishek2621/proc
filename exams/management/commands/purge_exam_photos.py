@@ -3,7 +3,7 @@ from datetime import timedelta
 from django.core.management.base import BaseCommand, CommandError
 from django.utils import timezone
 
-from exams.models import Attempt
+from exams.models import AttemptPhoto
 
 
 class Command(BaseCommand):
@@ -17,8 +17,9 @@ class Command(BaseCommand):
         if options["days"] < 1:
             raise CommandError("Specify a retention period of at least one day.")
         cutoff = timezone.now() - timedelta(days=options["days"])
-        photos = Attempt.objects.filter(deadline__lt=cutoff).exclude(first_photo=b"")
+        photos = AttemptPhoto.objects.filter(attempt__deadline__lt=cutoff).exclude(image=b"")
         if options["apply"]:
-            self.stdout.write(f"Photos erased: {photos.update(first_photo=b'')}")
+            count, _ = photos.delete()
+            self.stdout.write(f"Photos erased: {count}")
         else:
             self.stdout.write(f"Eligible photos: {photos.count()} (dry run)")

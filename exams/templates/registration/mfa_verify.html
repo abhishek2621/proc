@@ -1,0 +1,13 @@
+{% extends "exams/base.html" %}
+{% block title %}Verify 2FA{% endblock %}
+{% block content %}
+<h1>Two-factor verification</h1>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if not locked %}
+<p>Enter the 6-digit code from your authenticator app or a one-time recovery code.</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+  <label>Verification code <input name="code" autocomplete="one-time-code" required autofocus></label>
+  <button>Verify and continue</button>
+</form>
+{% endif %}
+{% endblock %}

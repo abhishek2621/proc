@@ -1,0 +1,182 @@
+<svg viewBox="0 0 1040 740" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15252b"/>
+  </marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#145c53"/>
+  </marker>
+  <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9e2a2b"/>
+  </marker>
+  <marker id="inherit" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#ffffff" stroke="#15252b" stroke-width="1.3"/>
+  </marker>
+  <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#15252b" stroke-width="1.4"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1040" height="740" rx="8" fill="#ffffff" stroke="#cbd6d2" stroke-width="1"/>
+<text x="520" y="26" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#145c53">UML Class Diagram — Domain Models &amp; Core Services (exams app)</text>
+<rect x="25" y="45" width="195" height="140" rx="4" fill="#ffffff" stroke="#1e4e79" stroke-width="1.4"/>
+<rect x="25" y="45" width="195" height="34" rx="4" fill="#ebf3fb" stroke="#1e4e79" stroke-width="1.4"/>
+<text x="122.5" y="58" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#1e4e79" font-style="italic">&lt;&lt;auth + models&gt;&gt;</text>
+<text x="122.5" y="72" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e4e79">User &amp; Security</text>
+<line x1="25" y1="79" x2="220" y2="79" stroke="#1e4e79" stroke-width="1"/>
+<text x="33" y="93" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ username, email, is_staff</text>
+<text x="33" y="108" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">StudentProfile(roll, dept, sem)</text>
+<text x="33" y="123" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">CampusIdentity(provider, sub)</text>
+<text x="33" y="138" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">StaffMFA(secret, enabled, hashes)</text>
+<line x1="25" y1="147" x2="220" y2="147" stroke="#1e4e79" stroke-width="1"/>
+<text x="33" y="161" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ verify_totp(), consume_code()</text>
+<text x="33" y="176" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ match_campus_user()</text>
+<rect x="245" y="45" width="225" height="125" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<rect x="245" y="45" width="225" height="34" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.4"/>
+<text x="357.5" y="58" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#145c53" font-style="italic">&lt;&lt;models&gt;&gt;</text>
+<text x="357.5" y="72" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#145c53">SemesterSession &amp; Subject</text>
+<line x1="245" y1="79" x2="470" y2="79" stroke="#145c53" stroke-width="1"/>
+<text x="253" y="93" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ course, batch, semester</text>
+<text x="253" y="108" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ result_at, grade_scale</text>
+<text x="253" y="123" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">Subject(code, credits, opens, closes)</text>
+<line x1="245" y1="132" x2="470" y2="132" stroke="#145c53" stroke-width="1"/>
+<text x="253" y="146" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ clean(): validate_scale()</text>
+<text x="253" y="161" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ term_state(), final_sheet()</text>
+<rect x="495" y="45" width="250" height="125" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<rect x="495" y="45" width="250" height="34" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.4"/>
+<text x="620.0" y="58" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#145c53" font-style="italic">&lt;&lt;abstract&gt;&gt;</text>
+<text x="620.0" y="72" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#145c53">MultipleChoice</text>
+<line x1="495" y1="79" x2="745" y2="79" stroke="#145c53" stroke-width="1"/>
+<text x="503" y="93" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ question_type (SINGLE|MULTI)</text>
+<text x="503" y="108" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ prompt, option_a..d, key</text>
+<text x="503" y="123" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ marks, negative_marks</text>
+<line x1="495" y1="132" x2="745" y2="132" stroke="#145c53" stroke-width="1"/>
+<text x="503" y="146" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ options() : list[str]</text>
+<text x="503" y="161" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ clean(): validate_4_options()</text>
+<rect x="775" y="45" width="240" height="170" rx="4" fill="#ffffff" stroke="#1e4e79" stroke-width="1.4"/>
+<rect x="775" y="45" width="240" height="34" rx="4" fill="#ebf3fb" stroke="#1e4e79" stroke-width="1.4"/>
+<text x="895.0" y="58" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#1e4e79" font-style="italic">&lt;&lt;service layer&gt;&gt;</text>
+<text x="895.0" y="72" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e4e79">ExamServices</text>
+<line x1="775" y1="79" x2="1015" y2="79" stroke="#1e4e79" stroke-width="1"/>
+<text x="783" y="93" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">PublishService</text>
+<text x="783" y="108" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">AnswerService</text>
+<text x="783" y="123" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">GradingService</text>
+<text x="783" y="138" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">CameraService</text>
+<line x1="775" y1="147" x2="1015" y2="147" stroke="#1e4e79" stroke-width="1"/>
+<text x="783" y="161" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ publish(exam_id)</text>
+<text x="783" y="176" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ record_answers(attempt, form)</text>
+<text x="783" y="191" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ grade(paper, answers)</text>
+<text x="783" y="206" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ clean_photo(upload)</text>
+<rect x="440" y="225" width="165" height="70" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<rect x="440" y="225" width="165" height="24" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.4"/>
+<text x="522.5" y="241" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#145c53">Question</text>
+<line x1="440" y1="249" x2="605" y2="249" stroke="#145c53" stroke-width="1"/>
+<text x="448" y="263" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ exam_id : FK(Exam)</text>
+<line x1="440" y1="272" x2="605" y2="272" stroke="#145c53" stroke-width="1"/>
+<text x="448" y="286" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ inherits MultipleChoice</text>
+<rect x="625" y="225" width="185" height="85" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<rect x="625" y="225" width="185" height="24" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.4"/>
+<text x="717.5" y="241" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#145c53">BankQuestion</text>
+<line x1="625" y1="249" x2="810" y2="249" stroke="#145c53" stroke-width="1"/>
+<text x="633" y="263" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ owner_id : FK(User)</text>
+<text x="633" y="278" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ subject, unit</text>
+<line x1="625" y1="287" x2="810" y2="287" stroke="#145c53" stroke-width="1"/>
+<text x="633" y="301" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ csv_import(file)</text>
+<rect x="25" y="235" width="225" height="100" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<rect x="25" y="235" width="225" height="24" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.4"/>
+<text x="137.5" y="251" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#145c53">Exam</text>
+<line x1="25" y1="259" x2="250" y2="259" stroke="#145c53" stroke-width="1"/>
+<text x="33" y="273" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ title, duration, opens, closes</text>
+<text x="33" y="288" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ shuffle_questions, shuffle_opts</text>
+<text x="33" y="303" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ owner, invigilators, students</text>
+<line x1="25" y1="312" x2="250" y2="312" stroke="#145c53" stroke-width="1"/>
+<text x="33" y="326" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ clean(): validate_dates()</text>
+<rect x="25" y="415" width="235" height="115" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<rect x="25" y="415" width="235" height="24" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.4"/>
+<text x="142.5" y="431" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#145c53">PublishedPaper</text>
+<line x1="25" y1="439" x2="260" y2="439" stroke="#145c53" stroke-width="1"/>
+<text x="33" y="453" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ exam_id : 1:1(Exam)</text>
+<text x="33" y="468" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ questions : JSONField</text>
+<text x="33" y="483" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ answer_key : JSONField</text>
+<text x="33" y="498" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ released_at, released_by</text>
+<line x1="25" y1="507" x2="260" y2="507" stroke="#145c53" stroke-width="1"/>
+<text x="33" y="521" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ announce(author, message)</text>
+<rect x="835" y="235" width="180" height="100" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<rect x="835" y="235" width="180" height="24" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.4"/>
+<text x="925.0" y="251" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#145c53">ExamAccommodation</text>
+<line x1="835" y1="259" x2="1015" y2="259" stroke="#145c53" stroke-width="1"/>
+<text x="843" y="273" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ exam_id, student_id</text>
+<text x="843" y="288" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ extra_minutes (1..180)</text>
+<text x="843" y="303" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ reason, approved_by</text>
+<line x1="835" y1="312" x2="1015" y2="312" stroke="#145c53" stroke-width="1"/>
+<text x="843" y="326" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ apply_at_start()</text>
+<rect x="320" y="385" width="265" height="160" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<rect x="320" y="385" width="265" height="24" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.4"/>
+<text x="452.5" y="401" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#145c53">Attempt</text>
+<line x1="320" y1="409" x2="585" y2="409" stroke="#145c53" stroke-width="1"/>
+<text x="328" y="423" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ paper_id, student_id (UK)</text>
+<text x="328" y="438" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ presentation, answers, flagged</text>
+<text x="328" y="453" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ started_at, deadline, submitted_at</text>
+<text x="328" y="468" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ session_token, revision</text>
+<text x="328" y="483" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ review_status, review_note</text>
+<line x1="320" y1="492" x2="585" y2="492" stroke="#145c53" stroke-width="1"/>
+<text x="328" y="506" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ record_answers(row_lock)</text>
+<text x="328" y="521" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ approve_transfer(reason)</text>
+<text x="328" y="536" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ review_attempt(status, note)</text>
+<rect x="640" y="385" width="185" height="100" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<rect x="640" y="385" width="185" height="24" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.4"/>
+<text x="732.5" y="401" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#145c53">AttemptPhoto &amp; Presence</text>
+<line x1="640" y1="409" x2="825" y2="409" stroke="#145c53" stroke-width="1"/>
+<text x="648" y="423" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">AttemptPhoto(image: bytea)</text>
+<text x="648" y="438" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">AttemptPresence(status, seen)</text>
+<line x1="640" y1="447" x2="825" y2="447" stroke="#145c53" stroke-width="1"/>
+<text x="648" y="461" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ purge_exam_photos()</text>
+<text x="648" y="476" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ throttled_heartbeat(10s)</text>
+<rect x="845" y="385" width="170" height="115" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<rect x="845" y="385" width="170" height="24" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.4"/>
+<text x="930.0" y="401" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#145c53">LiveCall</text>
+<line x1="845" y1="409" x2="1015" y2="409" stroke="#145c53" stroke-width="1"/>
+<text x="853" y="423" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ attempt_id (1:1)</text>
+<text x="853" y="438" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ reviewer_id, generation</text>
+<text x="853" y="453" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ offer, answer, last_seen</text>
+<line x1="845" y1="462" x2="1015" y2="462" stroke="#145c53" stroke-width="1"/>
+<text x="853" y="476" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ ice_servers(HMAC)</text>
+<text x="853" y="491" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ clear_live_calls()</text>
+<rect x="320" y="585" width="215" height="85" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<rect x="320" y="585" width="215" height="24" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.4"/>
+<text x="427.5" y="601" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#145c53">AttemptEvent</text>
+<line x1="320" y1="609" x2="535" y2="609" stroke="#145c53" stroke-width="1"/>
+<text x="328" y="623" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ event_type (7 choices)</text>
+<text x="328" y="638" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ duration_ms, client_event_id</text>
+<line x1="320" y1="647" x2="535" y2="647" stroke="#145c53" stroke-width="1"/>
+<text x="328" y="661" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ record_event() idempotent</text>
+<rect x="555" y="585" width="215" height="100" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<rect x="555" y="585" width="215" height="24" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.4"/>
+<text x="662.5" y="601" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#145c53">MonitorWarning</text>
+<line x1="555" y1="609" x2="770" y2="609" stroke="#145c53" stroke-width="1"/>
+<text x="563" y="623" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ attempt_id, reviewer_id</text>
+<text x="563" y="638" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">+ message, sent_at, ack_at</text>
+<line x1="555" y1="647" x2="770" y2="647" stroke="#145c53" stroke-width="1"/>
+<text x="563" y="661" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ send_warning()</text>
+<text x="563" y="676" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ acknowledge()</text>
+<rect x="790" y="585" width="225" height="115" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<rect x="790" y="585" width="225" height="24" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.4"/>
+<text x="902.5" y="601" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#145c53">Audit Logs &amp; Announcements</text>
+<line x1="790" y1="609" x2="1015" y2="609" stroke="#145c53" stroke-width="1"/>
+<text x="798" y="623" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">TimeExtension(prev, new, reason)</text>
+<text x="798" y="638" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">DeviceTransfer(approved_by, reason)</text>
+<text x="798" y="653" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#15252b">PaperAnnouncement(paper, msg)</text>
+<line x1="790" y1="662" x2="1015" y2="662" stroke="#145c53" stroke-width="1"/>
+<text x="798" y="676" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ extend_deadline()</text>
+<text x="798" y="691" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1e4e79">+ broadcast_paper()</text>
+<polyline points="522,225 522,198 585,198 585,180" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#inherit)"/>
+<polyline points="717,225 717,198 645,198 645,180" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#inherit)"/>
+<line x1="120" y1="235" x2="120" y2="195" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="250" y1="260" x2="440" y2="260" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="135" y1="370" x2="135" y2="415" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="260" y1="485" x2="320" y2="485" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="585" y1="440" x2="640" y2="440" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="825" y1="440" x2="845" y2="440" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="425" y1="556" x2="425" y2="585" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="505" y1="556" x2="650" y2="585" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="560" y1="556" x2="880" y2="585" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<polyline points="250,322 822,322 822,275 835,275" fill="none" stroke="#15252b" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)"/></svg>

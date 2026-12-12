@@ -6,7 +6,7 @@ function updatePalette() {
     let answered = 0;
     for (const link of questionLinks) {
         const question = document.getElementById(link.hash.slice(1));
-        const selected = Boolean(question.querySelector("input[type=radio]:checked"));
+        const selected = Boolean(question.querySelector("input[type=radio]:checked, input[type=checkbox][name^='question-']:checked"));
         if (selected) answered++;
         link.dataset.answered = String(selected);
         const flagged = question.querySelector("[name=flagged]").checked;

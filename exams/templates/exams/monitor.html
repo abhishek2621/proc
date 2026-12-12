@@ -1,14 +1,64 @@
 {% extends "exams/base.html" %}
+{% load static %}
 {% block title %}Live monitoring{% endblock %}
 {% block content %}
 <h1>Live monitoring</h1>
-<p>Choose a student to view their webcam and send a warning. <a href="">Refresh list</a></p>
-<form method="get"><label>Search student or paper <input name="q" value="{{ query }}"></label> <button>Search</button></form>
-<table><thead><tr><th>Student</th><th>Paper</th><th>Status</th><th>Review alerts</th><th></th></tr></thead>
-<tbody>{% for row in page %}<tr><td>{{ row.student.username }}</td><td>{{ row.paper.title }}</td>
-<td>{{ row.status }}</td><td>{{ row.review_count }}</td>
-<td><a href="{% url 'watch' row.pk %}">Open monitoring</a></td></tr>
-{% empty %}<tr><td colspan="5">No student has started an exam assigned to you yet.</td></tr>{% endfor %}</tbody></table>
-{% if page.has_previous %}<a href="?q={{ query|urlencode }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}
-{% if page.has_next %}<a href="?q={{ query|urlencode }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}
+{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+<p>
+  <strong><span id="active-count">{{ active_count }}</span> active</strong> ·
+  <strong><span id="attention-count">{{ attention_count }}</span> needs attention</strong> ·
+  <span id="monitor-refresh-status" role="status">Auto-updating every 5s</span>
+  <button id="toggle-refresh" type="button">Pause auto-refresh</button>
+  <a href="">Refresh now</a>
+</p>
+<p>
+  View:
+  <a href="?view=all&amp;sort={{ sort }}&amp;q={{ query|urlencode }}">{% if view == "all" %}<strong>All</strong>{% else %}All{% endif %}</a> ·
+  <a href="?view=attention&amp;sort={{ sort }}&amp;q={{ query|urlencode }}">{% if view == "attention" %}<strong>Needs attention</strong>{% else %}Needs attention{% endif %}</a> ·
+  <a href="?view=active&amp;sort={{ sort }}&amp;q={{ query|urlencode }}">{% if view == "active" %}<strong>Active only</strong>{% else %}Active only{% endif %}</a>
+</p>
+<form method="get">
+  <input type="hidden" name="view" value="{{ view }}">
+  <label>Search student or paper <input name="q" value="{{ query }}"></label>
+  <label>Sort
+    <select name="sort">
+      <option value="priority"{% if sort == "priority" %} selected{% endif %}>Alert priority</option>
+      <option value="recent"{% if sort == "recent" %} selected{% endif %}>Most recent</option>
+    </select>
+  </label>
+  <button>Apply</button>
+</form>
+<table>
+  <thead>
+    <tr><th>Student</th><th>Paper</th><th>Status</th><th>Unacked warnings</th><th>Review alerts</th><th>Latest alert</th><th></th></tr>
+  </thead>
+  <tbody id="monitor-rows">
+    {% for row in page %}
+    <tr{% if row.attention %} data-attention="true"{% endif %}>
+      <td>{{ row.student.username }}</td>
+      <td>{{ row.paper.title }}</td>
+      <td>{{ row.status }}</td>
+      <td>{{ row.unacked_count }}</td>
+      <td>{{ row.review_count }}</td>
+      <td>{{ row.latest_label }}</td>
+      <td><a href="{% url 'watch' row.pk %}">Open monitoring</a></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7">No matching student attempts found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% if page.has_previous %}<a href="?view={{ view }}&amp;sort={{ sort }}&amp;q={{ query|urlencode }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}
+{% if page.has_next %}<a href="?view={{ view }}&amp;sort={{ sort }}&amp;q={{ query|urlencode }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}
+{% if papers %}
+<h2>Broadcast announcement to paper</h2>
+<form method="post" action="{% url 'monitor-announce' %}">{% csrf_token %}
+<label>Paper <select name="paper">{% for p in papers %}<option value="{{ p.id }}">{% if p.paper_code %}{{ p.paper_code }} · {% endif %}{{ p.title }}</option>{% endfor %}</select></label>
+<label>Message <input name="message" maxlength="400" required placeholder="Announcement for all candidates in this paper"></label>
+<button>Broadcast announcement</button>
+</form>
+<h3>Recent announcements</h3>
+<ul id="announcements">{% for a in announcements %}<li>{{ a.sent_at }} · {{ a.paper.title }} · {{ a.author.username }} · {{ a.message }}</li>{% empty %}<li>No announcements sent yet.</li>{% endfor %}</ul>
+{% endif %}
+<script defer src="{% static 'exams/monitor.js' %}?v=1"></script>
 {% endblock %}

@@ -4,10 +4,25 @@ const start = document.querySelector("#start");
 const statusText = document.querySelector("#status");
 const form = document.querySelector("#camera-form");
 const calibrationRequired = Boolean(document.querySelector("#calibration"));
+const retryDialog = document.querySelector("#camera-retry");
+const retryMessage = document.querySelector("#camera-retry-message");
 let stream, report;
+
+function showRetry(message) {
+    stopCamera();
+    enable.disabled = false;
+    enable.textContent = "Retry camera";
+    statusText.textContent = retryMessage.textContent = message;
+    if (!retryDialog.open) retryDialog.showModal();
+}
+
+document.querySelector("#request-again").onclick = () => {
+    retryDialog.close();
+    enable.click();
+};
 function canStart() {
     const track = stream?.getVideoTracks()[0];
-    return Boolean((!calibrationRequired || report) && track?.readyState === "live" && !track.muted);
+    return Boolean((!calibrationRequired || report) && track?.readyState === "live" && !track.muted && video.readyState >= 2 && video.videoWidth > 0);
 }
 window.addEventListener("gaze-calibrating", () => {
     report = null;
@@ -31,22 +46,28 @@ function stopCamera() {
 enable.onclick = async () => {
     stopCamera();
     enable.disabled = true;
+    let stage = "Opening camera";
     try {
-        stream = await navigator.mediaDevices.getUserMedia({video: {width: {ideal: 960}, height: {ideal: 720}, frameRate: {ideal: 12, max: 18}}, audio: false});
+        stream = await navigator.mediaDevices.getUserMedia({video: {width: {ideal: 960}, height: {ideal: 720}, frameRate: {ideal: 12}}, audio: false});
+        stage = "Starting preview";
         video.srcObject = stream;
         video.hidden = false;
         await video.play();
         stream.getVideoTracks()[0].onended = () => {
-            stopCamera();
-            statusText.textContent = "Camera disconnected. Reconnect and retry.";
+            showRetry("Camera disconnected. Reconnect your webcam, then try again.");
         };
         stream.getVideoTracks()[0].onmute = () => { start.disabled = true; };
         stream.getVideoTracks()[0].onunmute = () => { start.disabled = !canStart(); };
         start.disabled = !canStart();
         statusText.textContent = calibrationRequired ? "Complete gaze calibration to unlock exam start." : "Ready to capture your start photo.";
-    } catch {
-        stopCamera();
-        statusText.textContent = "Check your camera and allow camera access in browser settings, then retry.";
+    } catch (error) {
+        if (error.name === "NotAllowedError") {
+            showRetry("Camera access was declined or blocked. Allow camera access for this website in your browser settings, then try again.");
+        } else if (error.name === "NotFoundError") {
+            showRetry("No webcam was found. Connect a camera. If your iPhone was disconnected as a webcam, reconnect it to your Mac by USB.");
+        } else {
+            showRetry(stage + " failed (" + error.name + "). Close other camera previews. If offered a camera choice on your Mac, select FaceTime HD Camera and retry.");
+        }
     } finally {
         enable.disabled = false;
         enable.textContent = "Retry camera";

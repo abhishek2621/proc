@@ -1,0 +1,176 @@
+<svg viewBox="0 0 1120 780" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15252b"/>
+  </marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#145c53"/>
+  </marker>
+  <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9e2a2b"/>
+  </marker>
+  <marker id="inherit" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#ffffff" stroke="#15252b" stroke-width="1.3"/>
+  </marker>
+  <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#15252b" stroke-width="1.4"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1120" height="780" rx="8" fill="#ffffff" stroke="#cbd6d2" stroke-width="1"/>
+<text x="560" y="24" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#145c53">Entity Relationship (ER) Diagram — All 19 Database Tables (PostgreSQL)</text>
+<rect x="20" y="44" width="210" height="67.5" rx="4" fill="#ffffff" stroke="#1e4e79" stroke-width="1.3"/>
+<rect x="20" y="44" width="210" height="21" rx="4" fill="#ebf3fb" stroke="#1e4e79" stroke-width="1.3"/>
+<text x="125.0" y="58.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e4e79">auth_user (User)</text>
+<text x="26" y="77.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK id</text>
+<text x="26" y="90.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">UK username, email</text>
+<text x="26" y="104.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">is_staff, is_superuser, is_active</text>
+<rect x="20" y="134" width="210" height="67.5" rx="4" fill="#ffffff" stroke="#1e4e79" stroke-width="1.3"/>
+<rect x="20" y="134" width="210" height="21" rx="4" fill="#ebf3fb" stroke="#1e4e79" stroke-width="1.3"/>
+<text x="125.0" y="148.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e4e79">exams_studentprofile</text>
+<text x="26" y="167.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK id | FK user_id (1:1)</text>
+<text x="26" y="180.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">UK roll_number</text>
+<text x="26" y="194.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">department, semester</text>
+<rect x="20" y="224" width="210" height="54.0" rx="4" fill="#ffffff" stroke="#1e4e79" stroke-width="1.3"/>
+<rect x="20" y="224" width="210" height="21" rx="4" fill="#ebf3fb" stroke="#1e4e79" stroke-width="1.3"/>
+<text x="125.0" y="238.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e4e79">exams_campusidentity</text>
+<text x="26" y="257.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK id | FK user_id (1:1)</text>
+<text x="26" y="270.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">provider, subject (UK)</text>
+<rect x="20" y="302" width="210" height="67.5" rx="4" fill="#ffffff" stroke="#1e4e79" stroke-width="1.3"/>
+<rect x="20" y="302" width="210" height="21" rx="4" fill="#ebf3fb" stroke="#1e4e79" stroke-width="1.3"/>
+<text x="125.0" y="316.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e4e79">exams_staffmfa</text>
+<text x="26" y="335.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK id | FK user_id (1:1)</text>
+<text x="26" y="348.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">secret, enabled, recovery_hashes</text>
+<text x="26" y="362.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">last_used_step, locked_until</text>
+<rect x="20" y="396" width="210" height="67.5" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.3"/>
+<rect x="20" y="396" width="210" height="21" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.3"/>
+<text x="125.0" y="410.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#145c53">exams_semestersession</text>
+<text x="26" y="429.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK id | M2M students</text>
+<text x="26" y="442.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">course, batch, semester (UK)</text>
+<text x="26" y="456.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">result_at, grade_scale (JSON)</text>
+<rect x="20" y="492" width="210" height="67.5" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.3"/>
+<rect x="20" y="492" width="210" height="21" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.3"/>
+<text x="125.0" y="506.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#145c53">exams_semestersubject</text>
+<text x="26" y="525.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK id | FK session_id, faculty_id</text>
+<text x="26" y="538.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">title, code (UK), credits</text>
+<text x="26" y="552.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">opens_at, closes_at</text>
+<rect x="265" y="44" width="220" height="81.0" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.3"/>
+<rect x="265" y="44" width="220" height="21" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.3"/>
+<text x="375.0" y="58.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#145c53">exams_bankquestion</text>
+<text x="271" y="77.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK id | FK owner_id</text>
+<text x="271" y="90.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">subject, unit, question_type</text>
+<text x="271" y="104.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">prompt, option_a..d, key</text>
+<text x="271" y="117.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">marks, negative_marks</text>
+<rect x="265" y="162" width="220" height="94.5" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.3"/>
+<rect x="265" y="162" width="220" height="21" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.3"/>
+<text x="375.0" y="176.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#145c53">exams_exam</text>
+<text x="271" y="195.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK id | FK owner_id, subject_id</text>
+<text x="271" y="208.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">title, semester, paper_code</text>
+<text x="271" y="222.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">duration_minutes, opens_at, closes_at</text>
+<text x="271" y="235.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">shuffle_questions, shuffle_options</text>
+<text x="271" y="249.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">M2M students, invigilators, bank_qs</text>
+<rect x="265" y="294" width="220" height="67.5" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.3"/>
+<rect x="265" y="294" width="220" height="21" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.3"/>
+<text x="375.0" y="308.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#145c53">exams_question</text>
+<text x="271" y="327.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK id | FK exam_id</text>
+<text x="271" y="340.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">question_type, prompt, option_a..d</text>
+<text x="271" y="354.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">key, marks, negative_marks</text>
+<rect x="265" y="392" width="220" height="67.5" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.3"/>
+<rect x="265" y="392" width="220" height="21" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.3"/>
+<text x="375.0" y="406.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#145c53">exams_examaccommodation</text>
+<text x="271" y="425.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK id | FK exam_id, student_id (UK)</text>
+<text x="271" y="438.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">FK approved_by_id</text>
+<text x="271" y="452.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">extra_minutes, reason, created_at</text>
+<rect x="265" y="492" width="220" height="81.0" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.3"/>
+<rect x="265" y="492" width="220" height="21" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.3"/>
+<text x="375.0" y="506.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#145c53">exams_publishedpaper</text>
+<text x="271" y="525.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK id | FK exam_id (1:1), subject_id</text>
+<text x="271" y="538.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">title, duration_minutes, closes_at</text>
+<text x="271" y="552.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">questions (JSON), answer_key (JSON)</text>
+<text x="271" y="565.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">released_at, released_by_id, M2M students</text>
+<rect x="265" y="610" width="220" height="54.0" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.3"/>
+<rect x="265" y="610" width="220" height="21" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.3"/>
+<text x="375.0" y="624.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#145c53">exams_paperannouncement</text>
+<text x="271" y="643.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK id | FK paper_id, author_id</text>
+<text x="271" y="656.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">message, sent_at</text>
+<rect x="535" y="180" width="240" height="135.0" rx="4" fill="#ffffff" stroke="#1e4e79" stroke-width="1.3"/>
+<rect x="535" y="180" width="240" height="21" rx="4" fill="#ebf3fb" stroke="#1e4e79" stroke-width="1.3"/>
+<text x="655.0" y="194.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e4e79">exams_attempt</text>
+<text x="541" y="213.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK id</text>
+<text x="541" y="226.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">FK paper_id, student_id (UK)</text>
+<text x="541" y="240.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">presentation (JSON), answers (JSON)</text>
+<text x="541" y="253.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">flagged_questions (JSON)</text>
+<text x="541" y="267.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">started_at, deadline, submitted_at</text>
+<text x="541" y="280.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">session_token, revision</text>
+<text x="541" y="294.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">review_status, review_note</text>
+<text x="541" y="307.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">FK reviewed_by_id, reviewed_at</text>
+<rect x="825" y="44" width="270" height="54.0" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.3"/>
+<rect x="825" y="44" width="270" height="21" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.3"/>
+<text x="960.0" y="58.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#145c53">exams_attemptphoto</text>
+<text x="831" y="77.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK/FK attempt_id (1:1)</text>
+<text x="831" y="90.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">image (bytea)</text>
+<rect x="825" y="122" width="270" height="54.0" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.3"/>
+<rect x="825" y="122" width="270" height="21" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.3"/>
+<text x="960.0" y="136.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#145c53">exams_attemptpresence</text>
+<text x="831" y="155.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK/FK attempt_id (1:1)</text>
+<text x="831" y="168.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">camera_status, camera_seen_at</text>
+<rect x="825" y="200" width="270" height="54.0" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.3"/>
+<rect x="825" y="200" width="270" height="21" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.3"/>
+<text x="960.0" y="214.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#145c53">exams_livecall</text>
+<text x="831" y="233.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK id | FK attempt_id (1:1), reviewer_id</text>
+<text x="831" y="246.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">generation (UUID), offer, answer, last_seen</text>
+<rect x="825" y="286" width="270" height="54.0" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.3"/>
+<rect x="825" y="286" width="270" height="21" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.3"/>
+<text x="960.0" y="300.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#145c53">exams_monitorwarning</text>
+<text x="831" y="319.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK id | FK attempt_id, reviewer_id</text>
+<text x="831" y="332.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">message, sent_at, acknowledged_at</text>
+<rect x="825" y="376" width="270" height="67.5" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.3"/>
+<rect x="825" y="376" width="270" height="21" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.3"/>
+<text x="960.0" y="390.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#145c53">exams_attemptevent</text>
+<text x="831" y="409.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK id | FK attempt_id</text>
+<text x="831" y="422.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">event_type, duration_ms</text>
+<text x="831" y="436.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">client_event_id (UK), recorded_at</text>
+<rect x="825" y="474" width="270" height="54.0" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.3"/>
+<rect x="825" y="474" width="270" height="21" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.3"/>
+<text x="960.0" y="488.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#145c53">exams_timeextension</text>
+<text x="831" y="507.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK id | FK attempt_id, approved_by_id</text>
+<text x="831" y="520.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">previous_deadline, new_deadline, reason</text>
+<rect x="825" y="560" width="270" height="54.0" rx="4" fill="#ffffff" stroke="#145c53" stroke-width="1.3"/>
+<rect x="825" y="560" width="270" height="21" rx="4" fill="#e6f2ef" stroke="#145c53" stroke-width="1.3"/>
+<text x="960.0" y="574.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#145c53">exams_devicetransfer</text>
+<text x="831" y="593.0" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">PK id | FK attempt_id, approved_by_id</text>
+<text x="831" y="606.5" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#15252b">reason, approved_at</text>
+<line x1="125" y1="114" x2="125" y2="134" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<polyline points="20,80 10,80 10,255 20,255" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<polyline points="20,95 6,95 6,340 20,340" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="230" y1="80" x2="265" y2="80" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<polyline points="230,95 246,95 246,195 265,195" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="125" y1="474" x2="125" y2="492" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<polyline points="230,520 240,520 240,225 265,225" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="230" y1="535" x2="265" y2="535" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="375" y1="272" x2="375" y2="294" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="375" y1="162" x2="375" y2="140" stroke="#15252b" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+<polyline points="265,250 254,250 254,428 265,428" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<polyline points="485,240 502,240 502,525 485,525" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="375" y1="588" x2="375" y2="610" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<polyline points="485,545 514,545 514,275 535,275" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="500" y="407" width="28" height="16" rx="3" fill="#ffffff"/>
+<text x="514" y="419" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#1e4e79">1:N</text>
+<polyline points="230,62 555,62 555,180" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<polyline points="775,265 800,265 800,72 825,72" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="812" y="67" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#145c53">1:1</text>
+<polyline points="775,265 800,265 800,150 825,150" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="812" y="145" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#145c53">1:1</text>
+<polyline points="775,265 800,265 800,235 825,235" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="812" y="230" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#145c53">1:1</text>
+<polyline points="775,265 800,265 800,320 825,320" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="812" y="315" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#145c53">1:N</text>
+<polyline points="775,265 800,265 800,415 825,415" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="812" y="410" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#145c53">1:N</text>
+<polyline points="775,265 800,265 800,505 825,505" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="812" y="500" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#145c53">1:N</text>
+<polyline points="775,265 800,265 800,590 825,590" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="812" y="585" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#145c53">1:N</text>
+<rect x="20" y="685" width="1075" height="72" rx="6" fill="#f7faf9" stroke="#cbd6d2" stroke-width="1"/>
+<text x="35" y="710" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#145c53">Legend &amp; Constraints:</text>
+<text x="35" y="730" font-family="Arial, Helvetica, sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#15252b">PK = Primary Key | FK = Foreign Key | UK = Unique Constraint | 1:1 = OneToOneField | 1:N = ForeignKey | M2M = ManyToManyField</text>
+<text x="35" y="748" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#4b5f66">Key Unique Constraints: (paper, student) on Attempt; (attempt, client_event_id) on AttemptEvent; (exam, student) on ExamAccommodation; (provider, subject) on CampusIdentity.</text></svg>

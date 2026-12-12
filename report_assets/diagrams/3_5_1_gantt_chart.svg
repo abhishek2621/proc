@@ -1,0 +1,92 @@
+<svg viewBox="0 0 980 560" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15252b"/>
+  </marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#145c53"/>
+  </marker>
+  <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9e2a2b"/>
+  </marker>
+  <marker id="inherit" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#ffffff" stroke="#15252b" stroke-width="1.3"/>
+  </marker>
+  <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#15252b" stroke-width="1.4"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="980" height="560" rx="8" fill="#ffffff" stroke="#cbd6d2" stroke-width="1"/>
+<text x="490" y="30" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#145c53">Project Schedule — 16-Week Gantt Chart (Online Examination System)</text>
+<rect x="15" y="60" width="940" height="34" rx="4" fill="#e6f2ef" stroke="#8aa3a0" stroke-width="1"/>
+<text x="155" y="81" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#15252b">Project Phase / Deliverable</text>
+<line x1="305.0" y1="60" x2="305.0" y2="446" stroke="#dce5e3" stroke-width="1"/>
+<text x="325.3125" y="81" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#15252b">W1</text>
+<line x1="345.625" y1="60" x2="345.625" y2="446" stroke="#dce5e3" stroke-width="1"/>
+<text x="365.9375" y="81" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#15252b">W2</text>
+<line x1="386.25" y1="60" x2="386.25" y2="446" stroke="#dce5e3" stroke-width="1"/>
+<text x="406.5625" y="81" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#15252b">W3</text>
+<line x1="426.875" y1="60" x2="426.875" y2="446" stroke="#dce5e3" stroke-width="1"/>
+<text x="447.1875" y="81" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#15252b">W4</text>
+<line x1="467.5" y1="60" x2="467.5" y2="446" stroke="#dce5e3" stroke-width="1"/>
+<text x="487.8125" y="81" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#15252b">W5</text>
+<line x1="508.125" y1="60" x2="508.125" y2="446" stroke="#dce5e3" stroke-width="1"/>
+<text x="528.4375" y="81" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#15252b">W6</text>
+<line x1="548.75" y1="60" x2="548.75" y2="446" stroke="#dce5e3" stroke-width="1"/>
+<text x="569.0625" y="81" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#15252b">W7</text>
+<line x1="589.375" y1="60" x2="589.375" y2="446" stroke="#dce5e3" stroke-width="1"/>
+<text x="609.6875" y="81" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#15252b">W8</text>
+<line x1="630.0" y1="60" x2="630.0" y2="446" stroke="#dce5e3" stroke-width="1"/>
+<text x="650.3125" y="81" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#15252b">W9</text>
+<line x1="670.625" y1="60" x2="670.625" y2="446" stroke="#dce5e3" stroke-width="1"/>
+<text x="690.9375" y="81" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#15252b">W10</text>
+<line x1="711.25" y1="60" x2="711.25" y2="446" stroke="#dce5e3" stroke-width="1"/>
+<text x="731.5625" y="81" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#15252b">W11</text>
+<line x1="751.875" y1="60" x2="751.875" y2="446" stroke="#dce5e3" stroke-width="1"/>
+<text x="772.1875" y="81" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#15252b">W12</text>
+<line x1="792.5" y1="60" x2="792.5" y2="446" stroke="#dce5e3" stroke-width="1"/>
+<text x="812.8125" y="81" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#15252b">W13</text>
+<line x1="833.125" y1="60" x2="833.125" y2="446" stroke="#dce5e3" stroke-width="1"/>
+<text x="853.4375" y="81" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#15252b">W14</text>
+<line x1="873.75" y1="60" x2="873.75" y2="446" stroke="#dce5e3" stroke-width="1"/>
+<text x="894.0625" y="81" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#15252b">W15</text>
+<line x1="914.375" y1="60" x2="914.375" y2="446" stroke="#dce5e3" stroke-width="1"/>
+<text x="934.6875" y="81" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#15252b">W16</text>
+<rect x="15" y="94" width="940" height="44" rx="0" fill="#fbfdfc" stroke="#e4ecea" stroke-width="0.8"/>
+<text x="26" y="120" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#15252b">T1. Requirement &amp; Feasibility Study</text>
+<rect x="308.0" y="104" width="75.25" height="24" rx="5" fill="#145c53" stroke="#145c53" stroke-width="1"/>
+<text x="345.625" y="120" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">W1–W2</text>
+<rect x="15" y="138" width="940" height="44" rx="0" fill="#ffffff" stroke="#e4ecea" stroke-width="0.8"/>
+<text x="26" y="164" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#15252b">T2. Core Schema, Auth &amp; Publish Snapshot</text>
+<rect x="348.625" y="148" width="115.875" height="24" rx="5" fill="#145c53" stroke="#145c53" stroke-width="1"/>
+<text x="406.5625" y="164" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">W2–W4</text>
+<rect x="15" y="182" width="940" height="44" rx="0" fill="#fbfdfc" stroke="#e4ecea" stroke-width="0.8"/>
+<text x="26" y="208" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#15252b">T3. Camera Check, JPEG Clean &amp; Autosave</text>
+<rect x="429.875" y="192" width="115.875" height="24" rx="5" fill="#145c53" stroke="#145c53" stroke-width="1"/>
+<text x="487.8125" y="208" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">W4–W6</text>
+<rect x="15" y="226" width="940" height="44" rx="0" fill="#ffffff" stroke="#e4ecea" stroke-width="0.8"/>
+<text x="26" y="252" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#15252b">T4. Live WebRTC Video, Voice &amp; Warnings</text>
+<rect x="511.125" y="236" width="115.875" height="24" rx="5" fill="#1e4e79" stroke="#1e4e79" stroke-width="1"/>
+<text x="569.0625" y="252" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">W6–W8</text>
+<rect x="15" y="270" width="940" height="44" rx="0" fill="#fbfdfc" stroke="#e4ecea" stroke-width="0.8"/>
+<text x="26" y="296" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#15252b">T5. Client-Side MediaPipe Gaze &amp; Telemetry</text>
+<rect x="592.375" y="280" width="115.875" height="24" rx="5" fill="#1e4e79" stroke="#1e4e79" stroke-width="1"/>
+<text x="650.3125" y="296" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">W8–W10</text>
+<rect x="15" y="314" width="940" height="44" rx="0" fill="#ffffff" stroke="#e4ecea" stroke-width="0.8"/>
+<text x="26" y="340" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#15252b">T6. CSV Imports, SGPA, Accomm. &amp; Review</text>
+<rect x="673.625" y="324" width="115.875" height="24" rx="5" fill="#8a5a00" stroke="#8a5a00" stroke-width="1"/>
+<text x="731.5625" y="340" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">W10–W12</text>
+<rect x="15" y="358" width="940" height="44" rx="0" fill="#fbfdfc" stroke="#e4ecea" stroke-width="0.8"/>
+<text x="26" y="384" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#15252b">T7. Presence/Photo Split, Lock &amp; MFA/SSO</text>
+<rect x="754.875" y="368" width="115.875" height="24" rx="5" fill="#9e2a2b" stroke="#9e2a2b" stroke-width="1"/>
+<text x="812.8125" y="384" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">W12–W14</text>
+<rect x="15" y="402" width="940" height="44" rx="0" fill="#ffffff" stroke="#e4ecea" stroke-width="0.8"/>
+<text x="26" y="428" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#15252b">T8. 43 Tests, 1000-User Load Test &amp; Report</text>
+<rect x="836.125" y="412" width="115.875" height="24" rx="5" fill="#145c53" stroke="#145c53" stroke-width="1"/>
+<text x="894.0625" y="428" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">W14–W16</text>
+<rect x="15" y="464" width="940" height="76" rx="6" fill="#f7faf9" stroke="#cbd6d2" stroke-width="1"/>
+<text x="28" y="486" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#145c53">Key Milestones:</text>
+<text x="32" y="506" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#15252b">M1 (W4): Draft &amp; Immutable PublishedPaper</text>
+<text x="497" y="506" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#15252b">M2 (W8): Timed Attempt &amp; WebRTC Proctoring</text>
+<text x="32" y="526" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#15252b">M3 (W12): Gaze AI, CSV Import &amp; SGPA</text>
+<text x="497" y="526" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#15252b">M4 (W16): MFA/SSO, 1000-User Load &amp; Viva</text></svg>

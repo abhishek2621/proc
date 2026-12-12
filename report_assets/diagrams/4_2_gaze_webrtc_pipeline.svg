@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 420" width="1040" height="420">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15252b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="420" fill="#ffffff"/>
+  <rect x="10" y="10" width="1020" height="400" rx="10" fill="#ffffff" stroke="#b8c7c4" stroke-width="1"/>
+  <text x="520.0" y="36" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0f5b56" text-anchor="middle">Client-Side Edge Gaze Web Worker &amp; Resilient Event Queue Pipeline</text>
+<rect x="30" y="75" width="175" height="115" rx="8" fill="#f3f9f8" stroke="#0f5b56" stroke-width="1.5"/>
+<text x="117.5" y="101" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f5b56" text-anchor="middle">WebRTC Video Track</text>
+<text x="117.5" y="127" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#15252b" text-anchor="middle">Local getUserMedia</text>
+<text x="117.5" y="147" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#15252b" text-anchor="middle">Frames &lt;= 960px wide</text>
+<text x="117.5" y="167" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#15252b" text-anchor="middle">~160ms (~6 fps) sample</text>
+<rect x="235" y="75" width="205" height="115" rx="8" fill="#eef4fa" stroke="#1a4d7c" stroke-width="1.5"/>
+<text x="337.5" y="101" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1a4d7c" text-anchor="middle">gaze/worker.js (WASM)</text>
+<text x="337.5" y="127" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#15252b" text-anchor="middle">Off-thread OffscreenCanvas</text>
+<text x="337.5" y="147" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#15252b" text-anchor="middle">@mediapipe/tasks-vision</text>
+<text x="337.5" y="167" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#15252b" text-anchor="middle">face_landmarker.task (fp16)</text>
+<rect x="470" y="75" width="215" height="115" rx="8" fill="#f7f4ec" stroke="#8c5308" stroke-width="1.5"/>
+<text x="577.5" y="101" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#8c5308" text-anchor="middle">5-Dot Calibration Gate</text>
+<text x="577.5" y="127" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#15252b" text-anchor="middle">500ms settle, 7 samples/10s</text>
+<text x="577.5" y="147" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#15252b" text-anchor="middle">Span &lt;=0.12, Eye &gt;=0.12</text>
+<text x="577.5" y="167" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#15252b" text-anchor="middle">Bounds held in sessionStorage</text>
+<rect x="715" y="75" width="290" height="115" rx="8" fill="#f3f9f8" stroke="#0f5b56" stroke-width="1.5"/>
+<text x="860.0" y="101" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f5b56" text-anchor="middle">gaze/estimate.js Hysteresis</text>
+<text x="860.0" y="127" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#15252b" text-anchor="middle">Compare iris &amp; head vs bounds</text>
+<text x="860.0" y="147" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#15252b" text-anchor="middle">Margins: 0.09 eye, 0.30 rad</text>
+<text x="860.0" y="167" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#15252b" text-anchor="middle">Persist &gt;= GAZE_THRESHOLD_MS (4s)</text>
+<line x1="205" y1="132" x2="235" y2="132" stroke="#15252b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="440" y1="132" x2="470" y2="132" stroke="#15252b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="685" y1="132" x2="715" y2="132" stroke="#15252b" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="30" y="245" width="290" height="125" rx="8" fill="#f7f4ec" stroke="#8c5308" stroke-width="1.5"/>
+<text x="175" y="272" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#8c5308" text-anchor="middle">Browser Telemetry Listeners</text>
+<text x="175" y="296" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">visibilitychange -&gt; TAB_SWITCH</text>
+<text x="175" y="315" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">fullscreenchange -&gt; FULLSCREEN_EXIT</text>
+<text x="175" y="334" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">window blur (&gt;=10s) -&gt; WINDOW_BLUR</text>
+<text x="175" y="353" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">copy/cut/paste -&gt; CLIPBOARD_ACTION</text>
+<rect x="365" y="245" width="305" height="125" rx="8" fill="#eef4fa" stroke="#1a4d7c" stroke-width="1.5"/>
+<text x="517" y="272" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a4d7c" text-anchor="middle">Idempotent sessionStorage Queue</text>
+<text x="517" y="296" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">Assign crypto.randomUUID() (UUIDv4)</text>
+<text x="517" y="316" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">Persist pending events on network loss</text>
+<text x="517" y="336" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">Retry loop every 3,000ms (&lt;=6s timeout)</text>
+<text x="517" y="356" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#4b5a60" text-anchor="middle">Flush clean on Receipt render</text>
+<rect x="715" y="245" width="290" height="125" rx="8" fill="#f3f9f8" stroke="#0f5b56" stroke-width="1.5"/>
+<text x="860" y="272" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f5b56" text-anchor="middle">POST /attempts/&lt;id&gt;/events</text>
+<text x="860" y="296" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">Verify Attempt active &amp; session_token</text>
+<text x="860" y="316" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">Validate &lt;=1024B JSON + duration bounds</text>
+<text x="860" y="336" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#15252b" text-anchor="middle">UniqueConstraint(attempt, client_event_id)</text>
+<text x="860" y="356" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#4b5a60" text-anchor="middle">201 New | 200 Replay | 409/410 Guard</text>
+<line x1="860" y1="190" x2="580" y2="245" stroke="#15252b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="320" y1="308" x2="365" y2="308" stroke="#15252b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="670" y1="308" x2="715" y2="308" stroke="#15252b" stroke-width="1.5" marker-end="url(#arr)"/>
+</svg>

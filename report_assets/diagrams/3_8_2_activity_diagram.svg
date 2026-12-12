@@ -1,0 +1,104 @@
+<svg viewBox="0 0 980 640" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15252b"/>
+  </marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#145c53"/>
+  </marker>
+  <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9e2a2b"/>
+  </marker>
+  <marker id="inherit" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#ffffff" stroke="#15252b" stroke-width="1.3"/>
+  </marker>
+  <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#15252b" stroke-width="1.4"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="980" height="640" rx="8" fill="#ffffff" stroke="#cbd6d2" stroke-width="1"/>
+<text x="490" y="26" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#145c53">UML Activity Diagram — Examination, Proctoring &amp; Evaluation Workflow</text>
+<rect x="20" y="42" width="310" height="580" rx="4" fill="#e6f2ef" stroke="#b9c9c5" stroke-width="1.1"/>
+<rect x="20" y="42" width="310" height="28" rx="4" fill="#ffffff" stroke="#b9c9c5" stroke-width="1.1"/>
+<text x="175.0" y="61" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#145c53">Student Browser</text>
+<rect x="330" y="42" width="340" height="580" rx="4" fill="#f5f8fa" stroke="#b9c9c5" stroke-width="1.1"/>
+<rect x="330" y="42" width="340" height="28" rx="4" fill="#ffffff" stroke="#b9c9c5" stroke-width="1.1"/>
+<text x="500.0" y="61" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#145c53">Django / PostgreSQL Server</text>
+<rect x="670" y="42" width="290" height="580" rx="4" fill="#fff6e0" stroke="#b9c9c5" stroke-width="1.1"/>
+<rect x="670" y="42" width="290" height="28" rx="4" fill="#ffffff" stroke="#b9c9c5" stroke-width="1.1"/>
+<text x="815.0" y="61" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#145c53">Faculty / Invigilator</text>
+<circle cx="815" cy="92" r="9" fill="#15252b"/>
+<rect x="715" y="114" width="200" height="40" rx="14" fill="#ffffff" stroke="#8a5a00" stroke-width="1.4"/>
+<text x="815.0" y="131.0" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" text-anchor="middle" fill="#15252b">Create &amp; Publish Exam</text>
+<text x="815.0" y="146.0" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#4b5f66">Freeze PublishedPaper JSON</text>
+<line x1="815" y1="101" x2="815" y2="114" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="175" cy="92" r="9" fill="#15252b"/>
+<rect x="65" y="114" width="220" height="38" rx="14" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<text x="175.0" y="137.0" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" text-anchor="middle" fill="#15252b">Sign in (Password / OIDC SSO)</text>
+<line x1="175" y1="101" x2="175" y2="114" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="715" y1="134" x2="285" y2="134" stroke="#15252b" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+<rect x="65" y="170" width="220" height="42" rx="14" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<text x="175.0" y="188.0" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" text-anchor="middle" fill="#15252b">Camera Check &amp; JPEG Capture</text>
+<text x="175.0" y="203.0" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#4b5f66">+ 5-Dot Gaze Calibration (if ON)</text>
+<line x1="175" y1="152" x2="175" y2="170" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="360" y="170" width="280" height="44" rx="14" fill="#ffffff" stroke="#1e4e79" stroke-width="1.4"/>
+<text x="500.0" y="189.0" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" text-anchor="middle" fill="#15252b">Validate JPEG + Accommodation</text>
+<text x="500.0" y="204.0" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#4b5f66">Create Attempt + Photo + Lock</text>
+<line x1="285" y1="191" x2="360" y2="191" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<polygon points="500,231 554,255 500,279 446,255" fill="#fff" stroke="#1e4e79" stroke-width="1.5"/>
+<text x="500" y="259" font-family="Arial, Helvetica, sans-serif" font-size="9.8" font-weight="bold" text-anchor="middle" fill="#1e4e79">Lock OK?</text>
+<line x1="500" y1="214" x2="500" y2="231" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="695" y="235" width="240" height="40" rx="14" fill="#ffffff" stroke="#9e2a2b" stroke-width="1.4"/>
+<text x="815.0" y="252.0" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" text-anchor="middle" fill="#15252b">409 Locked / Device Transfer</text>
+<text x="815.0" y="267.0" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#4b5f66">Invigilator clears session_token</text>
+<line x1="554" y1="255" x2="695" y2="255" stroke="#9e2a2b" stroke-width="1.3" marker-end="url(#arrow-red)"/>
+<text x="625" y="248" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#9e2a2b">Mismatch</text>
+<rect x="55" y="295" width="240" height="46" rx="14" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<text x="175.0" y="315.0" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" text-anchor="middle" fill="#15252b">Answer MCQs + Flag Review</text>
+<text x="175.0" y="330.0" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#4b5f66">localStorage draft + revision autosave</text>
+<polyline points="446,255 175,255 175,295" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="320" y="248" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#145c53">Valid session</text>
+<rect x="55" y="362" width="240" height="5" rx="2" fill="#15252b"/>
+<line x1="175" y1="341" x2="175" y2="362" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="40" y="386" width="125" height="48" rx="14" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<text x="102.5" y="407.0" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" text-anchor="middle" fill="#15252b">WebRTC Stream</text>
+<text x="102.5" y="422.0" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#4b5f66">P2P Video + Voice</text>
+<rect x="178" y="386" width="130" height="48" rx="14" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<text x="243.0" y="407.0" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" text-anchor="middle" fill="#15252b">Edge Telemetry</text>
+<text x="243.0" y="422.0" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#4b5f66">Gaze, Faces, Tab/Copy</text>
+<line x1="102" y1="367" x2="102" y2="386" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="242" y1="367" x2="242" y2="386" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="365" y="315" width="270" height="44" rx="14" fill="#ffffff" stroke="#1e4e79" stroke-width="1.4"/>
+<text x="500.0" y="334.0" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" text-anchor="middle" fill="#15252b">SELECT FOR UPDATE Attempt</text>
+<text x="500.0" y="349.0" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#4b5f66">Check revision -&gt; Save answers</text>
+<line x1="295" y1="318" x2="365" y2="336" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="365" y="386" width="270" height="48" rx="14" fill="#ffffff" stroke="#1e4e79" stroke-width="1.4"/>
+<text x="500.0" y="407.0" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" text-anchor="middle" fill="#15252b">Record Events &amp; Presence</text>
+<text x="500.0" y="422.0" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#4b5f66">AttemptPresence (10s) + AttemptEvent</text>
+<line x1="308" y1="410" x2="365" y2="410" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="695" y="365" width="240" height="62" rx="14" fill="#ffffff" stroke="#8a5a00" stroke-width="1.4"/>
+<text x="815.0" y="393.0" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" text-anchor="middle" fill="#15252b">Live Monitor &amp; Warnings</text>
+<text x="815.0" y="408.0" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#4b5f66">Alerts, Broadcast, Warning / Extra Time</text>
+<line x1="635" y1="410" x2="695" y2="410" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="55" y="454" width="240" height="5" rx="2" fill="#15252b"/>
+<line x1="102" y1="434" x2="102" y2="454" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="242" y1="434" x2="242" y2="454" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="65" y="478" width="220" height="42" rx="14" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<text x="175.0" y="496.0" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" text-anchor="middle" fill="#15252b">Submit or Timer Expiry (T-2s)</text>
+<text x="175.0" y="511.0" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#4b5f66">Flush pending &amp; lock receipt</text>
+<line x1="175" y1="459" x2="175" y2="478" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="365" y="478" width="270" height="42" rx="14" fill="#ffffff" stroke="#1e4e79" stroke-width="1.4"/>
+<text x="500.0" y="496.0" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" text-anchor="middle" fill="#15252b">Grade &amp; Freeze Attempt</text>
+<text x="500.0" y="511.0" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#4b5f66">Weighted/Negative + Review Status</text>
+<line x1="285" y1="499" x2="365" y2="499" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="695" y="478" width="240" height="42" rx="14" fill="#ffffff" stroke="#8a5a00" stroke-width="1.4"/>
+<text x="815.0" y="496.0" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" text-anchor="middle" fill="#15252b">Review &amp; Release Results</text>
+<text x="815.0" y="511.0" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#4b5f66">CLEAR / WITHHELD / DISQUALIFIED</text>
+<line x1="635" y1="499" x2="695" y2="499" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="365" y="550" width="270" height="40" rx="14" fill="#ffffff" stroke="#145c53" stroke-width="1.4"/>
+<text x="500.0" y="567.0" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" text-anchor="middle" fill="#15252b">Marksheet / SGPA Final Sheet</text>
+<text x="500.0" y="582.0" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#4b5f66">Or Withheld Notice (if flagged)</text>
+<polyline points="815,520 815,570 635,570" fill="none" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="240" cy="570" r="11" fill="#ffffff" stroke="#15252b" stroke-width="2"/>
+<circle cx="240" cy="570" r="6" fill="#15252b"/>
+<line x1="365" y1="570" x2="251" y2="570" stroke="#15252b" stroke-width="1.3" marker-end="url(#arrow)"/></svg>

@@ -8,6 +8,42 @@ const endpoint = panel.dataset.events;
 const queueKey = "gaze-events:" + endpoint;
 const episode = new Episode(Number(panel.dataset.threshold));
 let bounds, queue = [], sending = false, closed = false, retry, stopSampler;
+let multiFaceStart = null, multiFaceFired = false, noFaceStart = null, noFaceFired = false;
+function resetFaceCounts() {
+    multiFaceStart = null;
+    multiFaceFired = false;
+    noFaceStart = null;
+    noFaceFired = false;
+}
+function queueEvent(eventType, durationMs) {
+    queue.push({event_type: eventType, duration_ms: durationMs, client_event_id: crypto.randomUUID()});
+    persist();
+    flush();
+}
+function observeFaceCount(faceCount, time) {
+    if (typeof faceCount !== "number") return;
+    if (faceCount >= 2) {
+        noFaceStart = null;
+        noFaceFired = false;
+        multiFaceStart ??= time;
+        const elapsed = Math.floor(time - multiFaceStart);
+        if (!multiFaceFired && elapsed >= 2000) {
+            multiFaceFired = true;
+            queueEvent("MULTIPLE_FACES", elapsed);
+        }
+    } else if (faceCount === 0) {
+        multiFaceStart = null;
+        multiFaceFired = false;
+        noFaceStart ??= time;
+        const elapsed = Math.floor(time - noFaceStart);
+        if (!noFaceFired && elapsed >= 3000) {
+            noFaceFired = true;
+            queueEvent("NO_FACE", elapsed);
+        }
+    } else {
+        resetFaceCounts();
+    }
+}
 try {
     bounds = JSON.parse(sessionStorage.getItem(panel.dataset.key));
     queue = JSON.parse(sessionStorage.getItem(queueKey)) || [];
@@ -42,6 +78,7 @@ async function flush() {
 function startTracking(profile) {
     stopSampler?.();
     episode.reset();
+    resetFaceCounts();
     if (closed) return;
     restart.hidden = true;
     bounds = profile;
@@ -53,16 +90,13 @@ function startTracking(profile) {
     const button = document.querySelector("#calibrate");
     button.hidden = true;
     panel.textContent = "Starting gaze tracker…";
-    stopSampler = sampleVideo(video, (sample,time) => {
+    stopSampler = sampleVideo(video, (sample,time,_points,_fresh,faceCount) => {
+        observeFaceCount(faceCount, time);
         const state = classify(sample,bounds);
         const label = "Gaze estimate: " + state.replaceAll("_"," ");
         if (panel.textContent !== label) panel.textContent = label;
         const duration = episode.observe(state,time);
-        if (duration) {
-            queue.push({event_type: "POSSIBLE_LOOK_AWAY", duration_ms: duration, client_event_id: crypto.randomUUID()});
-            persist();
-            flush();
-        }
+        if (duration) queueEvent("POSSIBLE_LOOK_AWAY", duration);
     }, reason => {
         restart.hidden = false;
         panel.textContent = reason;
@@ -71,6 +105,7 @@ function startTracking(profile) {
 window.addEventListener("gaze-calibrating", () => {
     stopSampler?.();
     episode.reset();
+    resetFaceCounts();
     panel.textContent = "Calibration in progress.";
 });
 window.addEventListener("gaze-calibrated", event => startTracking(event.detail.bounds));
