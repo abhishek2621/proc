@@ -67,12 +67,38 @@ def unpack_database():
 
 
 def pg(binary, *args, check=True):
+    import ctypes
     bin_dir = str(Path(binary).parent)
-    env = dict(os.environ, PATH=os.pathsep.join([bin_dir, os.environ.get("PATH", "")]))
-    with (HOME_DIR / "launcher-postgres.log").open("ab") as log:
-        return subprocess.run([str(binary), *map(str, args)], stdin=subprocess.DEVNULL,
-                              stdout=log, stderr=log, check=check, cwd=bin_dir, env=env,
-                              creationflags=subprocess.CREATE_NO_WINDOW).returncode
+    meipass = getattr(sys, "_MEIPASS", None)
+    sys_root = os.environ.get("SystemRoot", r"C:\Windows")
+    parts = [bin_dir, os.path.join(sys_root, "System32"), sys_root]
+    for entry in os.environ.get("PATH", "").split(os.pathsep):
+        if not entry:
+            continue
+        if meipass and os.path.normcase(os.path.normpath(entry)) == os.path.normcase(os.path.normpath(meipass)):
+            continue
+        if entry not in parts:
+            parts.append(entry)
+    env = dict(os.environ)
+    for key in list(env):
+        if key.upper() == "PATH":
+            del env[key]
+    env["PATH"] = os.pathsep.join(parts)
+    env.pop("_MEIPASS2", None)
+    env.pop("PYTHONHOME", None)
+    env.pop("PYTHONPATH", None)
+    k32 = ctypes.windll.kernel32
+    old_dir = ctypes.create_unicode_buffer(32768)
+    has_old = k32.GetDllDirectoryW(len(old_dir), old_dir) > 0
+    k32.SetDllDirectoryW(None)
+    try:
+        with (HOME_DIR / "launcher-postgres.log").open("ab") as log:
+            return subprocess.run([str(binary), *map(str, args)], stdin=subprocess.DEVNULL,
+                                  stdout=log, stderr=log, check=check, cwd=bin_dir, env=env,
+                                  creationflags=subprocess.CREATE_NO_WINDOW).returncode
+    finally:
+        if has_old:
+            k32.SetDllDirectoryW(old_dir.value)
 
 
 def init_database(bin_dir, config):

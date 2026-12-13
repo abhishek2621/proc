@@ -58,6 +58,11 @@ jobs:
           $env:PATH = "$bin;$env:SystemRoot;$sys"
           & (Join-Path $bin "initdb.exe") --version
           if ($LASTEXITCODE -ne 0) { throw "initdb.exe --version failed with exit code $LASTEXITCODE" }
+          $dbdir = Join-Path $test "Profile With Spaces\db"
+          $pwfile = Join-Path $test "pw.txt"
+          Set-Content -Path $pwfile -Value "testpass123" -Encoding Ascii
+          & (Join-Path $bin "initdb.exe") -D $dbdir -U exam_local --pwfile $pwfile --auth=scram-sha-256 --encoding=UTF8 --locale=C
+          if ($LASTEXITCODE -ne 0) { throw "initdb.exe -D failed with exit code $LASTEXITCODE" }
       - name: Collect application and admin static assets
         run: python manage.py collectstatic --noinput
       - name: Build single executable
