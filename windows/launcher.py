@@ -68,14 +68,17 @@ def unpack_database():
 
 def pg(binary, *args, check=True):
     import ctypes
-    bin_dir = str(Path(binary).parent)
-    sys_root = os.environ.get("SystemRoot", r"C:\Windows")
+    bin_path = Path(binary).resolve()
+    bin_dir = str(bin_path.parent)
+    sys_root = os.environ.get("SystemRoot") or os.environ.get("WINDIR") or r"C:\Windows"
     parts = [bin_dir, os.path.join(sys_root, "System32"), sys_root]
     env = dict(os.environ)
     for key in list(env):
         if key.upper() == "PATH":
             del env[key]
     env["PATH"] = os.pathsep.join(parts)
+    env["SystemRoot"] = sys_root
+    env["WINDIR"] = sys_root
     for var in ("_MEIPASS2", "PYTHONHOME", "PYTHONPATH", "LD_LIBRARY_PATH"):
         env.pop(var, None)
     k32 = ctypes.windll.kernel32
@@ -88,11 +91,31 @@ def pg(binary, *args, check=True):
     k32.SetDllDirectoryW(None)
     try:
         with (HOME_DIR / "launcher-postgres.log").open("ab") as log:
-            res = subprocess.run([str(binary), *map(str, args)], stdin=subprocess.DEVNULL,
+            res = subprocess.run([str(bin_path), *map(str, args)], stdin=subprocess.DEVNULL,
                                  stdout=log, stderr=log, check=False, cwd=bin_dir, env=env,
                                  close_fds=True, creationflags=subprocess.CREATE_NO_WINDOW)
             if check and res.returncode != 0:
-                log.write(f"\n[pg fail] rc={res.returncode} bin={binary} cwd={bin_dir} PATH={env['PATH']}\n".encode("utf-8", "replace"))
+                lines = [
+                    f"\n[pg fail] rc={res.returncode} bin={bin_path} exists={bin_path.exists()}",
+                    f"cwd={bin_dir} meipass={getattr(sys, '_MEIPASS', None)}",
+                    f"PATH={env['PATH']} SystemRoot={sys_root}",
+                ]
+                if res.returncode == 3221225781:
+                    lines.append(f"dll_count={len(list(Path(bin_dir).glob('*.dll')))}")
+                    # Probe which DLLs fail to load with altered search path
+                    for dll in sorted(Path(bin_dir).glob("*.dll")):
+                        if dll.name.lower().startswith("wx"):
+                            continue
+                        try:
+                            k32.LoadLibraryExW.argtypes = [ctypes.c_wchar_p, ctypes.c_void_p, ctypes.c_uint32]
+                            k32.LoadLibraryExW.restype = ctypes.c_void_p
+                            h = k32.LoadLibraryExW(str(dll), None, 0x00000008)
+                            if not h:
+                                err = ctypes.get_last_error()
+                                lines.append(f"LOAD_FAIL {dll.name}: winerr={ctypes.FormatError(err) if err else k32.GetLastError()}")
+                        except Exception as exc:
+                            lines.append(f"LOAD_EXC {dll.name}: {exc}")
+                log.write(("\n".join(lines) + "\n").encode("utf-8", "replace"))
                 raise subprocess.CalledProcessError(res.returncode, res.args)
             return res.returncode
     finally:
