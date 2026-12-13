@@ -69,33 +69,32 @@ def unpack_database():
 def pg(binary, *args, check=True):
     import ctypes
     bin_dir = str(Path(binary).parent)
-    meipass = getattr(sys, "_MEIPASS", None)
     sys_root = os.environ.get("SystemRoot", r"C:\Windows")
     parts = [bin_dir, os.path.join(sys_root, "System32"), sys_root]
-    for entry in os.environ.get("PATH", "").split(os.pathsep):
-        if not entry:
-            continue
-        if meipass and os.path.normcase(os.path.normpath(entry)) == os.path.normcase(os.path.normpath(meipass)):
-            continue
-        if entry not in parts:
-            parts.append(entry)
     env = dict(os.environ)
     for key in list(env):
         if key.upper() == "PATH":
             del env[key]
     env["PATH"] = os.pathsep.join(parts)
-    env.pop("_MEIPASS2", None)
-    env.pop("PYTHONHOME", None)
-    env.pop("PYTHONPATH", None)
+    for var in ("_MEIPASS2", "PYTHONHOME", "PYTHONPATH", "LD_LIBRARY_PATH"):
+        env.pop(var, None)
     k32 = ctypes.windll.kernel32
+    k32.GetDllDirectoryW.argtypes = [ctypes.c_uint32, ctypes.c_wchar_p]
+    k32.GetDllDirectoryW.restype = ctypes.c_uint32
+    k32.SetDllDirectoryW.argtypes = [ctypes.c_wchar_p]
+    k32.SetDllDirectoryW.restype = ctypes.c_int
     old_dir = ctypes.create_unicode_buffer(32768)
     has_old = k32.GetDllDirectoryW(len(old_dir), old_dir) > 0
     k32.SetDllDirectoryW(None)
     try:
         with (HOME_DIR / "launcher-postgres.log").open("ab") as log:
-            return subprocess.run([str(binary), *map(str, args)], stdin=subprocess.DEVNULL,
-                                  stdout=log, stderr=log, check=check, cwd=bin_dir, env=env,
-                                  creationflags=subprocess.CREATE_NO_WINDOW).returncode
+            res = subprocess.run([str(binary), *map(str, args)], stdin=subprocess.DEVNULL,
+                                 stdout=log, stderr=log, check=False, cwd=bin_dir, env=env,
+                                 close_fds=True, creationflags=subprocess.CREATE_NO_WINDOW)
+            if check and res.returncode != 0:
+                log.write(f"\n[pg fail] rc={res.returncode} bin={binary} cwd={bin_dir} PATH={env['PATH']}\n".encode("utf-8", "replace"))
+                raise subprocess.CalledProcessError(res.returncode, res.args)
+            return res.returncode
     finally:
         if has_old:
             k32.SetDllDirectoryW(old_dir.value)
