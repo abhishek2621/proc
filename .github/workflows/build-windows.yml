@@ -29,6 +29,35 @@ jobs:
           if (!$crt) { throw 'Microsoft x64 redistributable CRT missing' }
           $env:EXAM_CRT = $crt.FullName
           python windows/prepare.py
+      - name: Verify PostgreSQL binary DLL dependencies
+        shell: pwsh
+        run: |
+          $test = Join-Path $env:RUNNER_TEMP "pg-dll-check"
+          if (Test-Path $test) { Remove-Item -Recurse -Force $test }
+          Expand-Archive -Path build/desktop/postgres.zip -DestinationPath $test
+          $bin = Join-Path $test "bin"
+          $sys = Join-Path $env:SystemRoot "System32"
+          Write-Host "=== DLLs in CRT/bin (sample) ==="
+          Get-ChildItem $bin -Filter *.dll | Select-Object -ExpandProperty Name | Sort-Object
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          $dumpbin = Get-ChildItem "$vs\VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe" | Sort-Object FullName -Descending | Select-Object -First 1
+          if ($dumpbin) {
+            foreach ($exe in @("initdb.exe", "postgres.exe", "pg_ctl.exe")) {
+              Write-Host "=== Missing direct deps for $exe ==="
+              $deps = & $dumpbin.FullName /nologo /dependents (Join-Path $bin $exe) | Where-Object { $_ -match '^\s+(\S+\.dll)\s*$' } | ForEach-Object { $matches[1] }
+              foreach ($d in $deps) {
+                $existsBin = Test-Path (Join-Path $bin $d)
+                $existsSys = Test-Path (Join-Path $sys $d)
+                if (-not $existsBin -and -not $existsSys -and $d -notmatch '^api-ms-win-') {
+                  Write-Host "MISSING: $d"
+                }
+              }
+            }
+          }
+          $env:PATH = "$bin;$env:SystemRoot;$sys"
+          & (Join-Path $bin "initdb.exe") --version
+          if ($LASTEXITCODE -ne 0) { throw "initdb.exe --version failed with exit code $LASTEXITCODE" }
       - name: Collect application and admin static assets
         run: python manage.py collectstatic --noinput
       - name: Build single executable
