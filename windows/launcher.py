@@ -67,9 +67,11 @@ def unpack_database():
 
 
 def pg(binary, *args, check=True):
+    bin_dir = str(Path(binary).parent)
+    env = dict(os.environ, PATH=os.pathsep.join([bin_dir, os.environ.get("PATH", "")]))
     with (HOME_DIR / "launcher-postgres.log").open("ab") as log:
         return subprocess.run([str(binary), *map(str, args)], stdin=subprocess.DEVNULL,
-                              stdout=log, stderr=log, check=check,
+                              stdout=log, stderr=log, check=check, cwd=bin_dir, env=env,
                               creationflags=subprocess.CREATE_NO_WINDOW).returncode
 
 

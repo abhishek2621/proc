@@ -25,12 +25,13 @@ def pack_database(archive, crt):
             if name.endswith("/") or not name.startswith("pgsql/"):
                 continue
             if (path.parts[0] in {"lib", "share"} or
-                (path.parts[0] == "bin" and (path.suffix == ".dll" or
-                 path.name in {"pg_ctl.exe", "postgres.exe", "initdb.exe"})) or
-                (len(path.parts) == 1 and "license" in path.name)):
+                (path.parts[0] == "bin" and (path.suffix.lower() == ".dll" or
+                 path.name.lower() in {"pg_ctl.exe", "postgres.exe", "initdb.exe"})) or
+                (len(path.parts) == 1 and "license" in path.name.lower())):
                 out.writestr(path.as_posix(), source.read(name))
-        for dll in crt.glob("*.dll"):
-            out.write(dll, "bin/" + dll.name)
+        for dll in crt.iterdir():
+            if dll.is_file() and dll.suffix.lower() == ".dll":
+                out.write(dll, "bin/" + dll.name)
 
 
 def notices():
